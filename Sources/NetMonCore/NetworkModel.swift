@@ -37,6 +37,8 @@ public struct NetworkModel: Sendable {
     private(set) var live: [MACAddress: Live] = [:]
     private var ports: [MACAddress: Sourced<[Int: LegacyPort]>] = [:]
     private var officialIDs: [String: MACAddress] = [:]
+    /// Known infrastructure missing from UniFi's latest complete list: removed there, not just offline.
+    private var unlistedHubs: Set<MACAddress> = []
     private var detector = EventDetector()
 
     public init(
@@ -71,10 +73,18 @@ public struct NetworkModel: Sendable {
         return settings[device: mac].name ?? device.name ?? device.hostname ?? device.ip ?? mac.description
     }
 
+    /// The gateway in use. A replaced one is still known, but was seen online longer ago.
+    var mainGateway: MACAddress? {
+        known.values.filter { $0.role == .gateway }.min { left, right in
+            let (leftSeen, rightSeen) = (left.lastSeen ?? .distantPast, right.lastSeen ?? .distantPast)
+            return leftSeen == rightSeen ? left.mac < right.mac : leftSeen > rightSeen
+        }?.mac
+    }
+
     /// The gateway's own IP may be its internet address, so the address the user entered wins.
     public func ip(_ mac: MACAddress) -> String? {
         guard let device = known[mac] else { return nil }
-        if device.role == .gateway, let host = settings.gateway?.split(separator: ":").first.map(String.init),
+        if device.role == .gateway, mac == mainGateway, let host = settings.gateway?.split(separator: ":").first.map(String.init),
            IPv4.isValid(host) { return host }
         return device.ip
     }
@@ -98,6 +108,11 @@ public struct NetworkModel: Sendable {
         var online: [MACAddress: Bool] = [:]
         if let devices { applyDevices(devices, at: now, online: &online) }
         if let clients { applyClients(clients, at: now, online: &online) }
+        // a reply from an address that has passed to another device was never this device's
+        let taken = onlineIPs()
+        for (mac, record) in live where record.unifi?.value == .offline && ip(mac).map(taken.contains) == true {
+            live[mac]?.ping = PingRecord()
+        }
         for change in detector.observe(online, at: now) {
             let alwaysOn = isAlwaysOn(change.mac)
             let kind: NetworkEvent.Kind = change.isOnline ? (alwaysOn ? .up : .joined) : (alwaysOn ? .down : .left)
@@ -130,7 +145,12 @@ public struct NetworkModel: Sendable {
             commit(device, sighting, at: now)
             setStatus(status, for: row.mac, at: now, online: &online)
         }
-        if devices.isComplete { markMissing(Set(devices.rows.map(\.mac)), hubs: true, at: now, online: &online) }
+        let listed = Set(devices.rows.map(\.mac))
+        unlistedHubs.subtract(listed)
+        if devices.isComplete {
+            unlistedHubs = Set(known.values.filter { $0.role.isHub && !listed.contains($0.mac) }.map(\.mac))
+            markMissing(listed, hubs: true, at: now, online: &online)
+        }
     }
 
     private mutating func applyClients(_ clients: RowSet<OfficialClientRow>, at now: Date, online: inout [MACAddress: Bool]) {
@@ -209,7 +229,12 @@ public struct NetworkModel: Sendable {
             device.name = device.name ?? row.name
             if let parent = row.uplink?.mac, parent != row.mac {
                 let link = Uplink(parent: parent, port: row.uplink?.remotePort, isWireless: row.uplink?.isWireless ?? false)
-                device.uplink = Sourced(link, .legacy, at: now)
+                // for an offline device UniFi gives the last link, which is as old as the device's last sighting
+                if live[row.mac]?.unifi?.value != .offline {
+                    device.uplink = Sourced(link, .legacy, at: now)
+                } else if device.uplink?.value != link {
+                    device.uplink = Sourced(link, .legacy, at: device.lastSeen ?? now)
+                }
             }
             known[row.mac] = device
             let isOnline = live[row.mac]?.unifi?.value == .online
@@ -287,6 +312,24 @@ public struct NetworkModel: Sendable {
         }
     }
 
+    // MARK: Forgetting
+
+    /// Only infrastructure that UniFi no longer lists: anything else would come back with the next poll.
+    public func canForget(_ mac: MACAddress) -> Bool { unlistedHubs.contains(mac) && known[mac] != nil }
+
+    /// Drops a removed device and the user's settings for it. Its past events stay in the log.
+    public mutating func forget(_ mac: MACAddress, at now: Date) {
+        guard canForget(mac) else { return }
+        known[mac] = nil
+        live[mac] = nil
+        ports[mac] = nil
+        officialIDs = officialIDs.filter { $0.value != mac }
+        unlistedHubs.remove(mac)
+        detector.forget(mac)
+        settings.devices[mac] = nil
+        rebuildTopology(at: now)
+    }
+
     // MARK: Events
 
     private mutating func record(_ kind: NetworkEvent.Kind, _ mac: MACAddress, at time: Date) {
@@ -311,12 +354,13 @@ public struct NetworkModel: Sendable {
 
     /// Call after applying a poll. The layout runs only when the structure has changed.
     public mutating func rebuildTopology(at now: Date) {
+        let gateway = mainGateway
         let nodes = known.values.filter { isShown($0, at: now) }.map { device in
             Topology.Node(
                 mac: device.mac,
                 parent: device.uplink?.value.parent,
                 isHub: device.role.isHub,
-                isGateway: device.role == .gateway
+                isGateway: device.mac == gateway
             )
         }
         let topology = Topology(nodes)
@@ -341,20 +385,28 @@ public struct NetworkModel: Sendable {
 
     // MARK: Ping targets
 
+    private func onlineIPs() -> Set<String> {
+        Set(live.filter { $0.value.unifi?.value == .online }.keys.compactMap(ip))
+    }
+
     public func pingTargets(selected: MACAddress?) -> [PingPlan.Target] {
-        known.values.sorted { $0.mac < $1.mac }.compactMap { device in
+        let taken = onlineIPs()
+        return known.values.sorted { $0.mac < $1.mac }.compactMap { device in
             let live = live[device.mac]
             // one that has just gone offline is watched until it stops answering too
             let isLeaving = live?.offlineSince != nil && live?.ping.reading == .answering
             let isClose = isInfrastructure(device.mac) || isAlwaysOn(device.mac) || device.mac == selected || isLeaving
             guard isClose || live?.unifi?.value == .online, let ip = ip(device.mac), IPv4.isValid(ip) else { return nil }
+            // its old address now belongs to an online device, which would answer in its place
+            if live?.unifi?.value == .offline, taken.contains(ip) { return nil }
             return PingPlan.Target(mac: device.mac, ip: ip, isWatchedClosely: isClose, lastTried: live?.ping.lastTried)
         }
     }
 
     // MARK: Reading
 
-    func isStale(_ time: Date, at now: Date) -> Bool { now.timeIntervalSince(time) > staleAfter }
+    /// A time well in the future means the clock was set back, so the reading's real age is unknown.
+    func isStale(_ time: Date, at now: Date) -> Bool { abs(now.timeIntervalSince(time)) > staleAfter }
 
     /// How many online devices hang off each switch port.
     func portOccupancy() -> [Uplink: Int] {

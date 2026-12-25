@@ -107,7 +107,8 @@ public extension NetworkModel {
         // a stale device may have restarted since, so its clock stops at the last good reading
         let end = isStale ? (live.unifi?.at ?? now) : now
         let kind: UptimeReading.Kind = device.role.isHub ? .sinceBoot : .sinceConnected
-        return UptimeReading(kind: kind, seconds: max(0, end.timeIntervalSince(since.value)))
+        // whole seconds, so that nothing counts as changed between them
+        return UptimeReading(kind: kind, seconds: max(0, end.timeIntervalSince(since.value)).rounded(.down))
     }
 
     /// The Info pane. UniFi's status and the app's ping are separate rows (§4).

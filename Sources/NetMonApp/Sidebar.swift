@@ -99,6 +99,7 @@ struct DeviceRow: View {
 struct InfoPane: View {
     @Environment(\.dsTheme) private var theme
     @State private var isRenaming = false
+    @State private var isForgetting = false
     @State private var name = ""
     let model: AppModel
 
@@ -153,6 +154,13 @@ struct InfoPane: View {
             if model.monitor.settings[device: device.mac].position != nil {
                 Button("Let Tidy Move It") { model.change { $0[device: device.mac].position = nil } }
             }
+            if model.canForget(device.mac) { Button("Forget…") { isForgetting = true } }
+        }
+        .alert("Forget \(device.name)?", isPresented: $isForgetting) {
+            Button("Forget This Device", role: .destructive) { model.forget(device.mac) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("UniFi no longer lists it. Its name, position and other settings here are deleted. Its past events stay in the log.")
         }
         .alert("Name on this Mac", isPresented: $isRenaming) {
             TextField("Name", text: $name)

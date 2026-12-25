@@ -145,9 +145,9 @@ struct PrivacyTests {
         }
     }
 
-    @Test("Every IP address is from a documentation range")
+    @Test("Every IP address is from a documentation range, or this Mac's own")
     func addresses() throws {
-        let allowed = ["192.0.2.", "198.51.100.", "203.0.113.", "0.0.0.0"]
+        let allowed = ["192.0.2.", "198.51.100.", "203.0.113.", "0.0.0.0", "127.0.0.1"]
         for file in try Self.files() {
             for match in file.text.matches(of: /\b\d{1,3}(?:\.\d{1,3}){3}\b/) {
                 #expect(allowed.contains(where: match.output.hasPrefix), "\(file.name): \(match.output)")

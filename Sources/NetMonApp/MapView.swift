@@ -8,7 +8,7 @@ struct MapView: View {
     let model: AppModel
 
     var body: some View {
-        let scene = model.dashboard.scene
+        let scene = model.scene
         let painter = MapPainter(scene: scene, camera: model.camera, theme: theme)
         ZStack {
             Canvas { context, size in painter.draw(in: context, size: size) }

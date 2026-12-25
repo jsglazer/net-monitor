@@ -17,6 +17,8 @@ final class AppModel {
     private(set) var monitor: Monitor
     private(set) var isReplay: Bool
     private(set) var dashboard = Dashboard()
+    /// The dashboard's map, set only when it changes, so that ticking uptimes don't redraw it.
+    private(set) var scene = MapScene()
     private(set) var state = ViewState()
     private(set) var camera = Camera()
     var focus = FocusArea.infrastructure
@@ -49,7 +51,7 @@ final class AppModel {
         refresher = Task { [weak self] in
             // ages and uptimes count up between polls
             while !Task.isCancelled {
-                try? await Task.sleep(for: .milliseconds(500))
+                try? await Task.sleep(for: .seconds(1))
                 guard let self else { return }
                 if isVisible { refresh() }
             }
@@ -83,6 +85,7 @@ final class AppModel {
         guard new != dashboard else { return }
         let hasNewBounds = new.scene.bounds != dashboard.scene.bounds
         dashboard = new
+        if new.scene != scene { scene = new.scene }
         if hasNewBounds, followsMap { fit() }
     }
 
@@ -226,6 +229,13 @@ final class AppModel {
     func rename(_ mac: MACAddress, _ name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         change { $0[device: mac].name = trimmed.isEmpty ? nil : trimmed }
+    }
+
+    func canForget(_ mac: MACAddress) -> Bool { monitor.model.canForget(mac) }
+
+    func forget(_ mac: MACAddress) {
+        monitor.forget(mac)
+        select(nil)
     }
 
     /// A client marked as infrastructure while online is expected to stay on, like other infrastructure.

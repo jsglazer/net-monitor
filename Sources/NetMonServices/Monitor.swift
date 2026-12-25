@@ -31,7 +31,17 @@ public final class Monitor {
     public private(set) var connection = Connection.notConfigured
     public private(set) var legacyState = LegacyState.unknown
     /// A problem reading or writing the app's own files or the Keychain.
-    public private(set) var storageProblem: String?
+    public var storageProblem: String? {
+        let all = launchProblems + problems.sorted { $0.key < $1.key }.map(\.value)
+        return all.isEmpty ? nil : all.joined(separator: "; ")
+    }
+
+    /// What went wrong while reading the files at launch. It stays on screen.
+    private var launchProblems: [String] = []
+    /// The latest failure for each file and the Keychain, until it works again.
+    private var problems: [String: String] = [:]
+    /// Files that could not be read: they are set aside before anything is written in their place.
+    @ObservationIgnored private var unreadFiles: Set<File> = []
     /// The selected device is pinged as often as infrastructure.
     public var selection: MACAddress?
 
@@ -58,6 +68,8 @@ public final class Monitor {
     @ObservationIgnored private var isLegacyPolling = false
     @ObservationIgnored private var loops: [Task<Void, Never>] = []
     @ObservationIgnored private var savedAt: Date
+    /// The latest time seen, to notice the clock being set back.
+    @ObservationIgnored private var lastTick: Date
     @ObservationIgnored private var savedLayoutRevision = 0
     @ObservationIgnored private var savedEventID: Int?
 
@@ -71,7 +83,9 @@ public final class Monitor {
         self.store = store
         self.makeHTTP = makeHTTP
         savedAt = time.now
+        lastTick = time.now
         var problems: [String] = []
+        var unread: Set<File> = []
         func load<Value: Decodable>(_ name: File, _ empty: Value) -> Value {
             do {
                 guard let data = try store.read(name.rawValue) else { return empty }
@@ -80,14 +94,23 @@ public final class Monitor {
                 problems.append("\(name.rawValue) could not be read and was set aside")
             } catch {
                 problems.append("\(name.rawValue): \(error.localizedDescription)")
+                unread.insert(name)
             }
             return empty
         }
+        let settings = load(.settings, AppSettings())
         model = NetworkModel(
-            known: load(.devices, []), log: load(.events, EventLog()),
-            layout: load(.layout, MapLayout()), settings: load(.settings, AppSettings())
+            known: load(.devices, []), log: load(.events, EventLog()), layout: load(.layout, MapLayout()), settings: settings
         )
-        storageProblem = problems.isEmpty ? nil : problems.joined(separator: "; ")
+        // the next change would drop the entries that could not be read, so the original is kept
+        let isPartlyRead = (try? store.read(File.settings.rawValue)).flatMap(\.self).map { !settings.holdsEverything(in: $0) } ?? false
+        if isPartlyRead {
+            problems.append("Some entries in \(File.settings.rawValue) could not be read; the original was set aside")
+            unread.insert(.settings)
+        }
+        launchProblems = problems
+        unreadFiles = unread
+        if isPartlyRead { write(settings, to: .settings) }
         model.rebuildTopology(at: time.now)
         connect()
     }
@@ -145,8 +168,9 @@ public final class Monitor {
         if let apiKey {
             do {
                 try credentials.setAPIKey(apiKey)
+                problems[Self.keychain] = nil
             } catch {
-                storageProblem = error.localizedDescription
+                problems[Self.keychain] = error.localizedDescription
                 return
             }
         }
@@ -159,8 +183,18 @@ public final class Monitor {
     }
 
     public func forgetKey() {
-        do { try credentials.setAPIKey(nil) } catch { storageProblem = error.localizedDescription }
+        var failure: String?
+        do { try credentials.setAPIKey(nil) } catch { failure = error.localizedDescription }
         connect()
+        if let failure { problems[Self.keychain] = failure }
+    }
+
+    /// Forgets infrastructure that has been removed from UniFi.
+    public func forget(_ mac: MACAddress) {
+        guard model.canForget(mac) else { return }
+        model.forget(mac, at: time.now)
+        write(model.settings, to: .settings)
+        save()
     }
 
     /// Accepts the certificate now on screen, and only that one.
@@ -205,7 +239,12 @@ public final class Monitor {
         legacy.userActed()
         remembered.userActed()
         var key: String?
-        do { key = try credentials.apiKey() } catch { storageProblem = error.localizedDescription }
+        do {
+            key = try credentials.apiKey()
+            problems[Self.keychain] = nil
+        } catch {
+            problems[Self.keychain] = error.localizedDescription
+        }
         guard let gateway = settings.gateway.flatMap(GatewayAddress.init), let key, !key.isEmpty else {
             connection = .notConfigured
             return
@@ -218,8 +257,22 @@ public final class Monitor {
 
     // MARK: Steps
 
+    /// Every interval is measured with the Mac's clock, so setting it back would otherwise stop the polls
+    /// until it caught up, with the last readings still looking fresh.
+    private func checkClock() {
+        let now = time.now
+        defer { lastTick = now }
+        let setBack = lastTick.timeIntervalSince(now)
+        guard setBack > 1 else { return }
+        official.clockSetBack(by: setBack)
+        legacy.clockSetBack(by: setBack)
+        remembered.clockSetBack(by: setBack)
+        if case .rateLimited = connection, let until = official.notBefore { connection = .rateLimited(until: until) }
+    }
+
     /// Polls the official API if it is due. Overlapping calls return at once.
     public func pollStep() async {
+        checkClock()
         guard !isAsleep, let client, official.begin(at: time.now) else { return }
         let generation = generation
         var problem: UniFiError?
@@ -246,11 +299,16 @@ public final class Monitor {
         let now = time.now
         if let problem, Self.isFinal(problem) || (devices == nil && clients == nil) { return fail(problem, at: now) }
         official.finish(.success, at: now)
-        connection = .connected
+        connection = unlessPaused(.connected, at: now)
         model.applyOfficial(devices: devices, clients: clients, at: now)
         // the first map waits for the links, which only the legacy API knows
         if legacyState != .unknown || model.layoutRevision > 0 { model.rebuildTopology(at: now) }
         saveWhatChanged(at: now)
+    }
+
+    /// The other API may have hit a rate limit while this poll was under way, which pauses both.
+    private func unlessPaused(_ connection: Connection, at now: Date) -> Connection {
+        if let until = official.notBefore, until > now { .rateLimited(until: until) } else { connection }
     }
 
     private func fail(_ problem: UniFiError, at now: Date) {
@@ -265,7 +323,7 @@ public final class Monitor {
         case .certificateUnapproved(let fingerprint): connection = .certificateUnapproved(fingerprint)
         case .certificateChanged(let fingerprint): connection = .certificateChanged(fingerprint)
         default:
-            connection = .lost(Self.describe(problem))
+            connection = unlessPaused(.lost(Self.describe(problem)), at: now)
             model.pollFailed(at: now)
         }
         saveWhatChanged(at: now)
@@ -273,6 +331,7 @@ public final class Monitor {
 
     /// Polls the legacy API if it is due. Its failures never touch the official side (D4).
     public func legacyStep() async {
+        checkClock()
         guard !isAsleep, !isLegacyPolling, connection == .connected, let client, let site, legacy.begin(at: time.now) else { return }
         isLegacyPolling = true
         defer { isLegacyPolling = false }
@@ -317,6 +376,7 @@ public final class Monitor {
 
     /// Pings whatever is due.
     public func pingStep() async {
+        checkClock()
         switch connection {
         // on an unknown network these addresses may belong to someone else's devices
         case .notConfigured, .certificateUnapproved, .certificateChanged: return
@@ -357,6 +417,8 @@ public final class Monitor {
 
     // MARK: Files
 
+    private static let keychain = "Keychain"
+
     private enum File: String {
         case settings = "settings.json", devices = "devices.json", events = "events.json", layout = "layout.json"
     }
@@ -377,7 +439,7 @@ public final class Monitor {
             savedLayoutRevision = model.layoutRevision
             write(model.layout, to: .layout)
         }
-        if now.timeIntervalSince(savedAt) >= Self.saveInterval { saveDevices(at: now) }
+        if abs(now.timeIntervalSince(savedAt)) >= Self.saveInterval { saveDevices(at: now) }
     }
 
     private func saveDevices(at now: Date) {
@@ -394,8 +456,16 @@ public final class Monitor {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.sortedKeys]
-        do { try store.write(encoder.encode(value), to: file.rawValue) } catch {
-            storageProblem = "\(file.rawValue): \(error.localizedDescription)"
+        do {
+            let data = try encoder.encode(value)
+            if unreadFiles.contains(file) {
+                try store.setAside(file.rawValue)
+                unreadFiles.remove(file)
+            }
+            try store.write(data, to: file.rawValue)
+            problems[file.rawValue] = nil
+        } catch {
+            problems[file.rawValue] = "\(file.rawValue): \(error.localizedDescription)"
         }
     }
 }

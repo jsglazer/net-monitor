@@ -225,7 +225,8 @@ struct MonitorTests {
         #expect(nodes.count { !$0.isHub } == 77)
         #expect(monitor.model.log.entries.map(\.text) == ["sensor-46 left", "AP-Garden down"])
         var state = ViewState()
-        state.filterText = "uptime < 0:05:00"
-        #expect(Dashboard(monitor.model, state, at: start).clients.count == 2)
+        // under 5 minutes when the sample starts, and 45 seconds have passed
+        state.filterText = "uptime < 0:05:45"
+        #expect(Dashboard(monitor.model, state, at: time.now).clients.count == 2)
     }
 }

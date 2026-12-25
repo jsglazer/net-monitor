@@ -91,6 +91,11 @@ public struct EventDetector: Equatable, Sendable {
     /// A new device is already reported as new, so its first sighting is not also "joined".
     public mutating func setBaseline(_ mac: MACAddress, isOnline: Bool) { confirmed[mac] = isOnline }
 
+    mutating func forget(_ mac: MACAddress) {
+        confirmed[mac] = nil
+        pending[mac] = nil
+    }
+
     public mutating func observe(_ online: [MACAddress: Bool], at now: Date) -> [Change] {
         let isSettling = settlesAt.map { now < $0 } ?? false
         var changes: [Change] = []

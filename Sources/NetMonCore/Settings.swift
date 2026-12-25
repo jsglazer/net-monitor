@@ -16,6 +16,15 @@ public struct DeviceOverride: Codable, Equatable, Sendable {
         self.position = position
     }
 
+    /// A field that can't be read is left unset, and the others are kept.
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        name = try? values.decodeIfPresent(String.self, forKey: .name)
+        alwaysOn = try? values.decodeIfPresent(Bool.self, forKey: .alwaysOn)
+        isInfrastructure = try? values.decodeIfPresent(Bool.self, forKey: .isInfrastructure)
+        position = try? values.decodeIfPresent(CGPoint.self, forKey: .position)
+    }
+
     public var isEmpty: Bool { self == DeviceOverride() }
 }
 
@@ -70,9 +79,32 @@ public struct AppSettings: Codable, Equatable, Sendable {
         let days = (try? values.decodeIfPresent(Int.self, forKey: .offlineDays)) ?? 30
         offlineDays = min(max(days, Self.offlineDayRange.lowerBound), Self.offlineDayRange.upperBound)
         hidesOffline = (try? values.decodeIfPresent(Bool.self, forKey: .hidesOffline)) ?? false
-        hiddenPanes = (try? values.decodeIfPresent(Set<Pane>.self, forKey: .hiddenPanes)) ?? []
-        devices = (try? values.decodeIfPresent([MACAddress: DeviceOverride].self, forKey: .devices)) ?? [:]
-        filters = (try? values.decodeIfPresent([SavedFilter].self, forKey: .filters)) ?? []
+        hiddenPanes = Set(((try? values.decodeIfPresent([Lossy<Pane>].self, forKey: .hiddenPanes)) ?? []).compactMap(\.value))
+        filters = ((try? values.decodeIfPresent([Lossy<SavedFilter>].self, forKey: .filters)) ?? []).compactMap(\.value)
+        for (key, entry) in (try? values.decodeIfPresent([String: Lossy<DeviceOverride>].self, forKey: .devices)) ?? [:] {
+            if let mac = MACAddress(key), let value = entry.value { devices[mac] = value }
+        }
+    }
+
+    /// False when `data`, which these settings were read from, has something they lost.
+    public func holdsEverything(in data: Data) -> Bool {
+        guard let original = try? JSONSerialization.jsonObject(with: data), let encoded = try? JSONEncoder().encode(self),
+              let kept = try? JSONSerialization.jsonObject(with: encoded) else { return false }
+        return Self.holds(kept, original)
+    }
+
+    private static func holds(_ kept: Any?, _ original: Any) -> Bool {
+        switch original {
+        case is NSNull: return true
+        case let original as [String: Any]:
+            let kept = kept as? [String: Any]
+            // an entry with nothing in it is not saved
+            return original.allSatisfy { key, value in (value as? [String: Any])?.isEmpty == true || holds(kept?[key], value) }
+        case let original as [Any]:
+            guard let kept = kept as? [Any] else { return false }
+            return original.allSatisfy { value in kept.contains { holds($0, value) } }
+        default: return (kept as? NSObject) == (original as? NSObject)
+        }
     }
 
     public subscript(device mac: MACAddress) -> DeviceOverride {

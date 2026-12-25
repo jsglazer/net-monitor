@@ -50,7 +50,7 @@ public protocol CredentialStore: Sendable {
 public protocol DataStore: Sendable {
     func read(_ name: String) throws -> Data?
     func write(_ data: Data, to name: String) throws
-    /// Moves an unreadable file aside so it is never overwritten.
+    /// Moves an unreadable file aside so it is never overwritten, keeping earlier ones. No file is no error.
     func setAside(_ name: String) throws
 }
 

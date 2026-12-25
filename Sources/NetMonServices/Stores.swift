@@ -20,9 +20,15 @@ public struct FolderStore: DataStore {
     }
 
     public func setAside(_ name: String) throws {
-        let copy = folder.appendingPathComponent(name + ".unreadable")
-        if FileManager.default.fileExists(atPath: copy.path) { try FileManager.default.removeItem(at: copy) }
-        try FileManager.default.moveItem(at: folder.appendingPathComponent(name), to: copy)
+        let file = folder.appendingPathComponent(name)
+        guard FileManager.default.fileExists(atPath: file.path) else { return }
+        var copy = folder.appendingPathComponent(name + ".unreadable")
+        var number = 2
+        while FileManager.default.fileExists(atPath: copy.path) {
+            copy = folder.appendingPathComponent("\(name).unreadable-\(number)")
+            number += 1
+        }
+        try FileManager.default.moveItem(at: file, to: copy)
     }
 }
 

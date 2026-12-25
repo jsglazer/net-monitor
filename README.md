@@ -8,7 +8,7 @@ It answers three questions quickly: which clients are on a given switch or acces
 
 ## Features
 
-- **A map that stays put.** The network is drawn from left to right, with each switch's or access point's clients beside it. Zoom in to go from status colours to names, then to addresses and bandwidth. Drag anything where you want it. Nothing rearranges itself; Tidy does, and it leaves the nodes you placed by hand alone.
+- **A map that stays put.** The network is drawn from left to right, with each switch's or access point's clients beside it. Zoom in to go from status colours to names, then to addresses and bandwidth. Drag anything where you want it. Nothing rearranges itself; Tidy does, and it leaves the nodes you placed by hand alone. Infrastructure you have removed from UniFi stays until you choose Forget in the Info pane.
 - **Status you can trust.** UniFi's status is checked against the app's own ping. Green is up, red is an always-on device that is down, grey is any other device that is away, and amber means UniFi and ping disagree. If the gateway can't be reached, you see the last known state with its age, not a wall of red.
 - **Filters that dim instead of hiding.** Matches and their path to the gateway stay bright. Save the filters you use often.
 - **Bandwidth** per device, always from the device's own side: ↓ is what it downloads. A switch port's rate is used only when a client has no rate of its own and is alone on the port, and it is marked `port`.

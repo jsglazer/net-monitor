@@ -85,6 +85,12 @@ public struct PollPolicy: Equatable, Sendable {
         lastStart = nil
     }
 
+    /// The Mac's clock was set back by `seconds`: poll now, and keep what is left of a rate-limit wait.
+    public mutating func clockSetBack(by seconds: Double) {
+        lastStart = nil
+        notBefore = notBefore?.addingTimeInterval(-seconds)
+    }
+
     /// The user changed the key, approved a certificate or asked to try again.
     public mutating func userActed() {
         stop = nil
@@ -115,7 +121,8 @@ public enum PingPlan {
     public static func due(_ targets: [Target], at now: Date) -> [Target] {
         targets.filter { target in
             guard let last = target.lastTried else { return true }
-            return now.timeIntervalSince(last) >= (target.isWatchedClosely ? closeInterval : clientInterval)
+            // a time in the future means the clock was set back
+            return last > now || now.timeIntervalSince(last) >= (target.isWatchedClosely ? closeInterval : clientInterval)
         }
     }
 }

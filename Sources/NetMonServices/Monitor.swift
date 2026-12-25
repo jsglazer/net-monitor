@@ -156,6 +156,8 @@ public final class Monitor {
             save()
         } else {
             model.resetBaseline()
+            // the Mac may have woken on another network
+            if connection == .connected { connection = .connecting }
             official.pollSoon()
             legacy.pollSoon()
         }
@@ -374,15 +376,11 @@ public final class Monitor {
         connection = .rateLimited(until: until)
     }
 
-    /// Pings whatever is due.
+    /// Pings whatever is due, while the gateway answers.
     public func pingStep() async {
         checkClock()
-        switch connection {
-        // on an unknown network these addresses may belong to someone else's devices
-        case .notConfigured, .certificateUnapproved, .certificateChanged: return
-        default: break
-        }
-        guard !isAsleep, !isPinging else { return }
+        // away from the approved gateway these addresses may belong to someone else's devices
+        guard connection == .connected, !isAsleep, !isPinging else { return }
         let targets = PingPlan.due(model.pingTargets(selected: selection), at: time.now)
         guard !targets.isEmpty else { return }
         isPinging = true

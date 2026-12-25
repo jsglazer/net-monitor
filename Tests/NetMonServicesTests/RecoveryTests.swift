@@ -30,9 +30,10 @@ private final class FaultyStore: DataStore {
 struct RecoveryTests {
     private let time = FakeTime()
     private let http = FakeHTTP()
+    private let pinger = FakePinger()
 
     private func makeMonitor(_ store: some DataStore) -> Monitor {
-        Monitor(time: time, pinger: FakePinger(), credentials: MemoryStore(apiKey: "k"), store: store) { [http] _ in http }
+        Monitor(time: time, pinger: pinger, credentials: MemoryStore(apiKey: "k"), store: store) { [http] _ in http }
     }
 
     private func configured() throws -> FaultyStore {
@@ -166,6 +167,40 @@ struct RecoveryTests {
         }
         #expect(try files.read("a.json.unreadable") == Data("1".utf8))
         #expect(try files.read("a.json.unreadable-2") == Data("2".utf8))
+    }
+
+    @Test("Nothing is pinged until the gateway answers: at launch, while it is out of reach, or after waking")
+    func pingsOnlyAtHome() async throws {
+        let store = try configured()
+        let first = makeMonitor(store)
+        await step(first)
+        first.stop()
+        #expect(pinger.asked.count == 1)
+
+        // launched, and later woken, on a network where the gateway doesn't answer
+        http.setAnswer { _ in .failure(.unreachable("offline")) }
+        let monitor = makeMonitor(store)
+        #expect(monitor.model.known.count == 3)
+        await monitor.pingStep()
+        for _ in 0..<30 {
+            time.advance(1)
+            await step(monitor)
+        }
+        #expect(pinger.asked.count == 1)
+
+        http.setAnswer(smallNetwork)
+        time.advance(60)
+        await step(monitor)
+        #expect(monitor.connection == .connected)
+        #expect(pinger.asked.count == 2)
+
+        monitor.setAsleep(true)
+        time.advance(3600)
+        monitor.setAsleep(false)
+        await monitor.pingStep()
+        #expect(pinger.asked.count == 2)
+        await step(monitor)
+        #expect(pinger.asked.count == 3)
     }
 
     @Test("A real ping gets a real reply")

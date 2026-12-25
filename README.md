@@ -55,7 +55,7 @@ On the map, scroll with a trackpad to pan and pinch to zoom. A mouse wheel, or â
 
 - **Read-only.** All UniFi traffic goes through one type that refuses any request but GET, and tests hold it to that.
 - **The key** is stored in your Keychain and sent only to the gateway whose certificate you approved. If the certificate changes, polling stops until you approve the new one.
-- **Nothing leaves your network.** The app talks to your gateway and pings your devices. It has no analytics and no update check.
+- **Nothing leaves your network.** The app talks to your gateway and, while the gateway answers, pings your devices. It has no analytics and no update check.
 - **Sandboxed**, with permission only for outgoing connections and the shared DevStyle folder. Its data is plain JSON inside its own container.
 
 ## Building

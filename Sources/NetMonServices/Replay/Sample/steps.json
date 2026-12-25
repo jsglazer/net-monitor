@@ -1,0 +1,22 @@
+[
+ {
+  "after": 14,
+  "mac": "02:00:00:02:00:2d",
+  "online": false
+ },
+ {
+  "after": 24,
+  "mac": "02:00:00:01:00:0c",
+  "online": false
+ },
+ {
+  "after": 60,
+  "mac": "02:00:00:02:00:2d",
+  "online": true
+ },
+ {
+  "after": 90,
+  "mac": "02:00:00:01:00:0c",
+  "online": true
+ }
+]

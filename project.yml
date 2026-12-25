@@ -1,0 +1,59 @@
+# XcodeGen spec: the source of truth for NetMonitor.xcodeproj (decision D13). Regenerate with
+#   xcodegen generate
+name: NetMonitor
+options:
+  bundleIdPrefix: com.jsglazer
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "PWGXN26URQ"
+    SWIFT_VERSION: "6.0"
+
+packages:
+  NetMonitorKit:
+    path: .
+  DevStyleKit:
+    url: https://github.com/jsglazer/devstyle
+    exactVersion: 1.0.10
+
+targets:
+  NetMonitor:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources/NetMonApp
+    dependencies:
+      - package: NetMonitorKit
+        product: NetMonCore
+      - package: NetMonitorKit
+        product: NetMonServices
+      - package: DevStyleKit
+        product: DevStyleKit
+    settings:
+      base:
+        PRODUCT_NAME: net-monitor
+        PRODUCT_MODULE_NAME: NetMonApp
+        PRODUCT_BUNDLE_IDENTIFIER: com.jsglazer.netmonitor
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: net-monitor
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Josh Glazer"
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "net-monitor reads device status from your UniFi gateway and pings the devices on your network."
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: NetMonitor.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
+
+schemes:
+  NetMonitor:
+    build:
+      targets:
+        NetMonitor: all

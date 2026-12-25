@@ -1,0 +1,427 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0755B382658DB653B866D150 /* NetMonCore in Frameworks */ = {isa = PBXBuildFile; productRef = 55D0ED459994AAFE4722D652 /* NetMonCore */; };
+		0BA519906BACD68C26F1CF70 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F2AF593F192FCAC27C0A42 /* RootView.swift */; };
+		1A89470C8C5C4B9D67116B3D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 928DD656FA72E54414F38612 /* AppModel.swift */; };
+		53BA08B9F44EC0F01A7D4690 /* NetMonitorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BE087285418BCA07693CC15 /* NetMonitorApp.swift */; };
+		5AB80DDB2417B7747FA49E0A /* Sidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2657EBE67BEC4AD58DD1371 /* Sidebar.swift */; };
+		84A698BF0E71725DEECFADBD /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA644C807F524D5EAA628F1 /* MapView.swift */; };
+		86CCA458FD5BD084C24CE019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0965FEEAAB81B2A22D88535F /* Assets.xcassets */; };
+		8C85A0545EF6AC37796FAC68 /* NetMonServices in Frameworks */ = {isa = PBXBuildFile; productRef = C8BA252D687F69343E6891DA /* NetMonServices */; };
+		BB34D82922CCEBFEFCE631C4 /* ThemeSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CD96850A8554C0D9FA25028 /* ThemeSupport.swift */; };
+		BD59B49495479D4501429C3A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC7EA3867ED364FA94CF1F2 /* SettingsView.swift */; };
+		CD06B5CDB9A43BFBCB545083 /* DevStyleKit in Frameworks */ = {isa = PBXBuildFile; productRef = 247F68C4A50C107846F9C08E /* DevStyleKit */; };
+		E0DA60CB527B54DF24996477 /* MapInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 924A9AF955DABB4D6539E5F7 /* MapInput.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0965FEEAAB81B2A22D88535F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		10F2AF593F192FCAC27C0A42 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		1DA644C807F524D5EAA628F1 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
+		3E46DC3C597F1D6240A842F5 /* NetMonitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NetMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5BE087285418BCA07693CC15 /* NetMonitorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetMonitorApp.swift; sourceTree = "<group>"; };
+		634B5F5F75E1A9AA6CA1336D /* net-monitor */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "net-monitor"; path = .; sourceTree = SOURCE_ROOT; };
+		7CC7EA3867ED364FA94CF1F2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		924A9AF955DABB4D6539E5F7 /* MapInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapInput.swift; sourceTree = "<group>"; };
+		928DD656FA72E54414F38612 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		9CD96850A8554C0D9FA25028 /* ThemeSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeSupport.swift; sourceTree = "<group>"; };
+		C2657EBE67BEC4AD58DD1371 /* Sidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sidebar.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0E64BCB8C8C5EBC6EEC5D468 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0755B382658DB653B866D150 /* NetMonCore in Frameworks */,
+				8C85A0545EF6AC37796FAC68 /* NetMonServices in Frameworks */,
+				CD06B5CDB9A43BFBCB545083 /* DevStyleKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2FA5F2E7F4E25DBF4A5DB7F6 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				32983BD24590BBD15A9ADBAA /* NetMonApp */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		32983BD24590BBD15A9ADBAA /* NetMonApp */ = {
+			isa = PBXGroup;
+			children = (
+				928DD656FA72E54414F38612 /* AppModel.swift */,
+				0965FEEAAB81B2A22D88535F /* Assets.xcassets */,
+				924A9AF955DABB4D6539E5F7 /* MapInput.swift */,
+				1DA644C807F524D5EAA628F1 /* MapView.swift */,
+				5BE087285418BCA07693CC15 /* NetMonitorApp.swift */,
+				10F2AF593F192FCAC27C0A42 /* RootView.swift */,
+				7CC7EA3867ED364FA94CF1F2 /* SettingsView.swift */,
+				C2657EBE67BEC4AD58DD1371 /* Sidebar.swift */,
+				9CD96850A8554C0D9FA25028 /* ThemeSupport.swift */,
+			);
+			path = NetMonApp;
+			sourceTree = "<group>";
+		};
+		463AAC71446C493D8AFA7631 = {
+			isa = PBXGroup;
+			children = (
+				5E41166671C54FD03D55BC54 /* Packages */,
+				2FA5F2E7F4E25DBF4A5DB7F6 /* Sources */,
+				933E20F4AD08472478E0CC93 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5E41166671C54FD03D55BC54 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				634B5F5F75E1A9AA6CA1336D /* net-monitor */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		933E20F4AD08472478E0CC93 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3E46DC3C597F1D6240A842F5 /* NetMonitor.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		20C75E9B081FE541DFB6543C /* NetMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE3AE95B28DC3C667CAAFC6A /* Build configuration list for PBXNativeTarget "NetMonitor" */;
+			buildPhases = (
+				2AD5A4BCA9D455B27C855F8F /* Sources */,
+				F0CA98BCD7FCE76ECEFFE77D /* Resources */,
+				0E64BCB8C8C5EBC6EEC5D468 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NetMonitor;
+			packageProductDependencies = (
+				55D0ED459994AAFE4722D652 /* NetMonCore */,
+				C8BA252D687F69343E6891DA /* NetMonServices */,
+				247F68C4A50C107846F9C08E /* DevStyleKit */,
+			);
+			productName = NetMonitor;
+			productReference = 3E46DC3C597F1D6240A842F5 /* NetMonitor.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		494AA64F97738A9ED1859CED /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					20C75E9B081FE541DFB6543C = {
+						DevelopmentTeam = PWGXN26URQ;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 65E8AB3FFFC5EEB8E16851E3 /* Build configuration list for PBXProject "NetMonitor" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 463AAC71446C493D8AFA7631;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C2310E91C705A5EB688FDCE2 /* XCRemoteSwiftPackageReference "devstyle" */,
+				EB2F47824DFCBD9398107EBD /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 933E20F4AD08472478E0CC93 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				20C75E9B081FE541DFB6543C /* NetMonitor */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F0CA98BCD7FCE76ECEFFE77D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				86CCA458FD5BD084C24CE019 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2AD5A4BCA9D455B27C855F8F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A89470C8C5C4B9D67116B3D /* AppModel.swift in Sources */,
+				E0DA60CB527B54DF24996477 /* MapInput.swift in Sources */,
+				84A698BF0E71725DEECFADBD /* MapView.swift in Sources */,
+				53BA08B9F44EC0F01A7D4690 /* NetMonitorApp.swift in Sources */,
+				0BA519906BACD68C26F1CF70 /* RootView.swift in Sources */,
+				BD59B49495479D4501429C3A /* SettingsView.swift in Sources */,
+				5AB80DDB2417B7747FA49E0A /* Sidebar.swift in Sources */,
+				BB34D82922CCEBFEFCE631C4 /* ThemeSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2C3F583EFCAD5974813B309E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = PWGXN26URQ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		61F929503FD7AAB1307B0775 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NetMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "net-monitor";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Josh Glazer";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "net-monitor reads device status from your UniFi gateway and pings the devices on your network.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jsglazer.netmonitor;
+				PRODUCT_MODULE_NAME = NetMonApp;
+				PRODUCT_NAME = "net-monitor";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		72FCE7B7E386B05C21DD3A64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NetMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "net-monitor";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Josh Glazer";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "net-monitor reads device status from your UniFi gateway and pings the devices on your network.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jsglazer.netmonitor;
+				PRODUCT_MODULE_NAME = NetMonApp;
+				PRODUCT_NAME = "net-monitor";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		BBA6AC6DDDE3620084ECC6BF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = PWGXN26URQ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		65E8AB3FFFC5EEB8E16851E3 /* Build configuration list for PBXProject "NetMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C3F583EFCAD5974813B309E /* Debug */,
+				BBA6AC6DDDE3620084ECC6BF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FE3AE95B28DC3C667CAAFC6A /* Build configuration list for PBXNativeTarget "NetMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				61F929503FD7AAB1307B0775 /* Debug */,
+				72FCE7B7E386B05C21DD3A64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		EB2F47824DFCBD9398107EBD /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C2310E91C705A5EB688FDCE2 /* XCRemoteSwiftPackageReference "devstyle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/jsglazer/devstyle";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.10;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		247F68C4A50C107846F9C08E /* DevStyleKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C2310E91C705A5EB688FDCE2 /* XCRemoteSwiftPackageReference "devstyle" */;
+			productName = DevStyleKit;
+		};
+		55D0ED459994AAFE4722D652 /* NetMonCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NetMonCore;
+		};
+		C8BA252D687F69343E6891DA /* NetMonServices */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NetMonServices;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 494AA64F97738A9ED1859CED /* Project object */;
+}

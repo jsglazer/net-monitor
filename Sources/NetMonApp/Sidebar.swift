@@ -1,0 +1,204 @@
+import DevStyleKit
+import NetMonCore
+import SwiftUI
+
+struct Sidebar: View {
+    @Environment(\.dsTheme) private var theme
+    let model: AppModel
+
+    var body: some View {
+        VSplitView {
+            if model.shows(.infrastructure) {
+                DeviceList(
+                    model: model,
+                    title: Pane.infrastructure.title,
+                    detail: "",
+                    devices: model.dashboard.infrastructure,
+                    area: .infrastructure
+                )
+            }
+            if model.shows(.clients) {
+                DeviceList(
+                    model: model, title: Pane.clients.title, detail: model.dashboard.clientsTitle, devices: model.dashboard.clients,
+                    area: .clients
+                )
+            }
+            if model.shows(.info) { InfoPane(model: model).frame(minHeight: 250, idealHeight: 300) }
+            if model.shows(.events) { EventPane(model: model).frame(minHeight: 80, maxHeight: 220) }
+        }
+        .background(theme.color("bg"))
+    }
+}
+
+struct DeviceList: View {
+    @Environment(\.dsTheme) private var theme
+    let model: AppModel
+    let title: String
+    let detail: String
+    let devices: [DeviceView]
+    let area: FocusArea
+
+    var body: some View {
+        VStack(spacing: 0) {
+            PaneHeader(title: "\(title) (\(devices.count))", detail: detail, isFocused: model.focus == area)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(devices) { device in
+                            DeviceRow(device: device, isSelected: isSelected(device))
+                                .onTapGesture { choose(device) }
+                                .accessibilityAction { choose(device) }
+                        }
+                    }
+                }
+                .onChange(of: model.state.selection) { _, selection in
+                    if let selection, devices.contains(where: { $0.mac == selection }) { proxy.scrollTo(selection) }
+                }
+            }
+        }
+        .frame(minHeight: 80, idealHeight: 220)
+    }
+
+    private func choose(_ device: DeviceView) {
+        model.focus = area
+        if NSEvent.modifierFlags.contains(.command) { model.toggleChosen(device.mac) } else { model.select(device.mac) }
+    }
+
+    private func isSelected(_ device: DeviceView) -> Bool {
+        device.mac == model.state.selection || (area == .infrastructure && model.state.chosenHubs.contains(device.mac))
+    }
+}
+
+struct DeviceRow: View {
+    @Environment(\.dsTheme) private var theme
+    let device: DeviceView
+    let isSelected: Bool
+
+    var body: some View {
+        HStack(spacing: theme.space) {
+            Circle().fill(theme.color(device.status.health)).frame(width: 7, height: 7)
+            Text(device.name).foregroundStyle(theme.color("fg")).truncationMode(.middle)
+            Spacer(minLength: 4)
+            if let note { Text(note).foregroundStyle(theme.color("muted")).font(theme.mono(0.74)) }
+            Text(device.ip ?? "").foregroundStyle(theme.color("muted")).layoutPriority(1)
+        }
+        .font(theme.mono())
+        .lineLimit(1)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 3)
+        .background(isSelected ? theme.color("accent-soft") : .clear)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(device.name), \(note ?? device.statusText), \(device.ip ?? "no IP")")
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private var note: String? { device.staleAge ?? (device.status.health == .up ? nil : device.statusText) }
+}
+
+struct InfoPane: View {
+    @Environment(\.dsTheme) private var theme
+    @State private var isRenaming = false
+    @State private var name = ""
+    let model: AppModel
+
+    var body: some View {
+        VStack(spacing: 0) {
+            PaneHeader(title: Pane.info.title, detail: model.dashboard.selected?.name ?? "")
+            ScrollView {
+                if let device = model.dashboard.selected {
+                    VStack(alignment: .leading, spacing: 5) {
+                        ForEach(model.dashboard.info) { row($0) }
+                        controls(device).padding(.top, 6)
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text("Select a device").foregroundStyle(theme.color("muted")).padding(10).frame(
+                        maxWidth: .infinity,
+                        alignment: .leading
+                    )
+                }
+            }
+            .font(theme.mono())
+        }
+    }
+
+    private func row(_ row: InfoRow) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: theme.space) {
+            Text(row.label).foregroundStyle(theme.color("muted")).frame(width: 100, alignment: .leading)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(row.value).foregroundStyle(theme.color("fg")).textSelection(.enabled)
+                if let note = row.note { Text(note).font(theme.mono(0.74)).foregroundStyle(theme.color("muted")) }
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func controls(_ device: DeviceView) -> some View {
+        Toggle("Always on (red when down)", isOn: Binding(
+            get: { device.isAlwaysOn }, set: { isOn in model.change { $0[device: device.mac].alwaysOn = isOn } }
+        ))
+        if !device.role.isHub {
+            Toggle("Treat as infrastructure", isOn: Binding(
+                get: { device.isInfrastructure }, set: { model.setInfrastructure(device, $0) }
+            ))
+        }
+        HStack {
+            Button("Rename…") {
+                name = device.name
+                isRenaming = true
+            }
+            if model.monitor.settings[device: device.mac].position != nil {
+                Button("Let Tidy Move It") { model.change { $0[device: device.mac].position = nil } }
+            }
+        }
+        .alert("Name on this Mac", isPresented: $isRenaming) {
+            TextField("Name", text: $name)
+            Button("Rename") { model.rename(device.mac, name) }
+            Button("Use UniFi's Name") { model.rename(device.mac, "") }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Nothing changes in UniFi.")
+        }
+    }
+}
+
+struct EventPane: View {
+    @Environment(\.dsTheme) private var theme
+    let model: AppModel
+
+    var body: some View {
+        let events = model.monitor.model.log.entries
+        VStack(spacing: 0) {
+            PaneHeader(title: Pane.events.title, detail: events.isEmpty ? "" : "\(events.count)")
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 2) {
+                    ForEach(events.reversed()) { event in
+                        HStack(alignment: .firstTextBaseline, spacing: theme.space) {
+                            Text(event.at.formatted(.dateTime.month(.twoDigits).day(.twoDigits).hour(.twoDigits(amPM: .omitted)).minute()))
+                                .foregroundStyle(theme.color("muted"))
+                            Text(event.text).foregroundStyle(color(event.kind))
+                        }
+                        .contentShape(Rectangle())
+                        .onTapGesture { if let mac = event.mac { model.select(mac, from: .map) } }
+                    }
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .font(theme.mono(0.8))
+        }
+    }
+
+    private func color(_ kind: NetworkEvent.Kind) -> Color {
+        switch kind {
+        case .down, .gatewayLost: theme.color("error")
+        case .up, .gatewayRestored: theme.color("success")
+        case .newDevice, .changedIP: theme.color("info")
+        case .left, .joined: theme.color("fg")
+        }
+    }
+}

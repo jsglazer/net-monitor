@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- HTTPS to the gateway, and ping through connected ICMP sockets. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- DevStyle's shared folder, located only through DevStyleKit. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>PWGXN26URQ.com.jsglazer.devstyle</string>
+	</array>
+</dict>
+</plist>

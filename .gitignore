@@ -1,0 +1,15 @@
+NewBuild/
+.DS_Store
+CLAUDE.md
+.claude/
+
+# The hand-drawn wireframe shows home addresses
+netmon UI.devdraw
+
+# Swift / SwiftPM / Xcode build output
+.build/
+.swiftpm/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate

@@ -1,0 +1,9 @@
+--swiftversion 6.0
+--indent 4
+--maxwidth 140
+--commas never
+--ranges no-space
+--patternlet inline
+--wraparguments before-first
+--disable wrapMultilineStatementBraces,wrapPropertyBodies,wrapFunctionBodies,wrapLoopBodies,wrapConditionalBodies,redundantSelf,redundantType,blankLinesBetweenScopes
+--exclude .build,build

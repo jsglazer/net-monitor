@@ -1,0 +1,272 @@
+{
+ "count": 24,
+ "data": [
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000000",
+   "ipAddress": "192.0.2.1",
+   "macAddress": "02:00:00:01:00:00",
+   "model": "UDM Pro",
+   "name": "Gateway",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000001",
+   "ipAddress": "192.0.2.2",
+   "macAddress": "02:00:00:01:00:01",
+   "model": "USW Flex",
+   "name": "SW01",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000002",
+   "ipAddress": "192.0.2.3",
+   "macAddress": "02:00:00:01:00:02",
+   "model": "USW Flex",
+   "name": "SW02",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000003",
+   "ipAddress": "192.0.2.4",
+   "macAddress": "02:00:00:01:00:03",
+   "model": "USW Flex",
+   "name": "SW03",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000004",
+   "ipAddress": "192.0.2.5",
+   "macAddress": "02:00:00:01:00:04",
+   "model": "USW Flex",
+   "name": "SW04",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000005",
+   "ipAddress": "192.0.2.6",
+   "macAddress": "02:00:00:01:00:05",
+   "model": "USW Flex",
+   "name": "SW05",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000006",
+   "ipAddress": "192.0.2.7",
+   "macAddress": "02:00:00:01:00:06",
+   "model": "USW Flex",
+   "name": "SW06",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000007",
+   "ipAddress": "192.0.2.8",
+   "macAddress": "02:00:00:01:00:07",
+   "model": "USW Flex",
+   "name": "SW07",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000008",
+   "ipAddress": "192.0.2.9",
+   "macAddress": "02:00:00:01:00:08",
+   "model": "USW Flex",
+   "name": "SW08",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "id": "00000000-0000-4000-8000-000100000009",
+   "ipAddress": "192.0.2.10",
+   "macAddress": "02:00:00:01:00:09",
+   "model": "U6 Lite",
+   "name": "AP-Attic",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "id": "00000000-0000-4000-8000-000100000010",
+   "ipAddress": "192.0.2.11",
+   "macAddress": "02:00:00:01:00:0a",
+   "model": "U6 Lite",
+   "name": "AP-Hall",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "id": "00000000-0000-4000-8000-000100000011",
+   "ipAddress": "192.0.2.12",
+   "macAddress": "02:00:00:01:00:0b",
+   "model": "U6 Lite",
+   "name": "AP-Office",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "id": "00000000-0000-4000-8000-000100000012",
+   "ipAddress": "192.0.2.13",
+   "macAddress": "02:00:00:01:00:0c",
+   "model": "U6 Lite",
+   "name": "AP-Garden",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "id": "00000000-0000-4000-8000-000100000013",
+   "ipAddress": "192.0.2.14",
+   "macAddress": "02:00:00:01:00:0d",
+   "model": "U6 Lite",
+   "name": "AP-Garage",
+   "state": "ONLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000014",
+   "ipAddress": "192.0.2.15",
+   "macAddress": "02:00:00:01:00:0e",
+   "model": "USW Flex",
+   "name": "SW09",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000015",
+   "ipAddress": "192.0.2.16",
+   "macAddress": "02:00:00:01:00:0f",
+   "model": "USW Flex",
+   "name": "SW10",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000016",
+   "ipAddress": "192.0.2.17",
+   "macAddress": "02:00:00:01:00:10",
+   "model": "USW Flex",
+   "name": "SW11",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000017",
+   "ipAddress": "192.0.2.18",
+   "macAddress": "02:00:00:01:00:11",
+   "model": "USW Flex",
+   "name": "SW12",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000018",
+   "ipAddress": "192.0.2.19",
+   "macAddress": "02:00:00:01:00:12",
+   "model": "USW Flex",
+   "name": "SW13",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000019",
+   "ipAddress": "192.0.2.20",
+   "macAddress": "02:00:00:01:00:13",
+   "model": "USW Flex",
+   "name": "SW14",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "id": "00000000-0000-4000-8000-000100000020",
+   "ipAddress": "192.0.2.21",
+   "macAddress": "02:00:00:01:00:14",
+   "model": "USW Flex",
+   "name": "SW15",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "id": "00000000-0000-4000-8000-000100000021",
+   "ipAddress": "192.0.2.22",
+   "macAddress": "02:00:00:01:00:15",
+   "model": "U6 Lite",
+   "name": "AP-Shed",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "id": "00000000-0000-4000-8000-000100000022",
+   "ipAddress": "192.0.2.23",
+   "macAddress": "02:00:00:01:00:16",
+   "model": "U6 Lite",
+   "name": "AP-Guest",
+   "state": "OFFLINE"
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "id": "00000000-0000-4000-8000-000100000023",
+   "ipAddress": "192.0.2.24",
+   "macAddress": "02:00:00:01:00:17",
+   "model": "U6 Lite",
+   "name": "AP-Porch",
+   "state": "OFFLINE"
+  }
+ ],
+ "limit": 200,
+ "offset": 0,
+ "totalCount": 24
+}

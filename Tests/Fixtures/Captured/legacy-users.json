@@ -1,0 +1,60 @@
+{
+ "data": [
+  {
+   "_id": "00000000-0000-4000-8000-000000000019",
+   "blocked": false,
+   "confidence": 0,
+   "dev_cat": 0,
+   "dev_family": 0,
+   "dev_id": 0,
+   "dev_vendor": 0,
+   "disconnect_timestamp": 1766660000,
+   "fingerprint_engine_version": "",
+   "fingerprint_source": 0,
+   "first_seen": 1766000000,
+   "fixed_ap_enabled": false,
+   "hostname": "device-0d",
+   "is_guest": false,
+   "is_wired": false,
+   "last_connection_network_id": "",
+   "last_connection_network_name": "",
+   "last_ip": "192.0.2.13",
+   "last_ipv6": [],
+   "last_radio": "",
+   "last_seen": 1766664000,
+   "last_uplink_mac": "02:00:00:00:00:0e",
+   "last_uplink_name": "",
+   "local_dns_record_enabled": false,
+   "mac": "02:00:00:00:00:0d",
+   "noted": false,
+   "os_name": 0,
+   "oui": "",
+   "site_id": "00000000-0000-4000-8000-000000000012",
+   "use_fixedip": false,
+   "usergroup_id": "",
+   "virtual_network_override_enabled": false,
+   "wlanconf_id": ""
+  },
+  {
+   "_id": "00000000-0000-4000-8000-000000000020",
+   "blocked": false,
+   "first_seen": 1766000000,
+   "fixed_ap_enabled": false,
+   "hostname": "device-0f",
+   "is_guest": false,
+   "is_wired": false,
+   "last_seen": 1766664000,
+   "local_dns_record_enabled": false,
+   "mac": "02:00:00:00:00:0f",
+   "name": "device-0f",
+   "noted": false,
+   "oui": "",
+   "site_id": "00000000-0000-4000-8000-000000000012",
+   "use_fixedip": false,
+   "virtual_network_override_enabled": false
+  }
+ ],
+ "meta": {
+  "rc": "ok"
+ }
+}

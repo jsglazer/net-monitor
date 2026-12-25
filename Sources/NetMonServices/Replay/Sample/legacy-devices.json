@@ -1,0 +1,675 @@
+{
+ "data": [
+  {
+   "ip": "192.0.2.1",
+   "mac": "02:00:00:01:00:00",
+   "model": "UDM Pro",
+   "name": "Gateway",
+   "port_table": [],
+   "state": 1,
+   "type": "udm",
+   "uplink": {
+    "port_idx": 9,
+    "rx_bytes-r": 180000.0,
+    "tx_bytes-r": 20000.0,
+    "type": "wire"
+   },
+   "uptime": 260434
+  },
+  {
+   "ip": "192.0.2.2",
+   "mac": "02:00:00:01:00:01",
+   "model": "USW Flex",
+   "name": "SW01",
+   "port_table": [
+    {
+     "name": "Port 10",
+     "port_idx": 10,
+     "rx_bytes-r": 500.0833333333333,
+     "tx_bytes-r": 3000.5,
+     "up": true
+    },
+    {
+     "name": "Port 11",
+     "port_idx": 11,
+     "rx_bytes-r": 8001.333333333333,
+     "tx_bytes-r": 48008.0,
+     "up": true
+    },
+    {
+     "name": "Port 12",
+     "port_idx": 12,
+     "rx_bytes-r": 40506.75,
+     "tx_bytes-r": 243040.5,
+     "up": true
+    },
+    {
+     "name": "Port 13",
+     "port_idx": 13,
+     "rx_bytes-r": 128021.33333333333,
+     "tx_bytes-r": 768128.0,
+     "up": true
+    },
+    {
+     "name": "Port 14",
+     "port_idx": 14,
+     "rx_bytes-r": 312552.0833333333,
+     "tx_bytes-r": 1875312.5,
+     "up": true
+    }
+   ],
+   "state": 1,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 1440000.0,
+    "tx_bytes-r": 160000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:00",
+    "uplink_remote_port": 1
+   },
+   "uptime": 346834
+  },
+  {
+   "ip": "192.0.2.3",
+   "mac": "02:00:00:01:00:02",
+   "model": "USW Flex",
+   "name": "SW02",
+   "port_table": [
+    {
+     "name": "Port 10",
+     "port_idx": 10,
+     "rx_bytes-r": 8001.333333333333,
+     "tx_bytes-r": 48008.0,
+     "up": true
+    },
+    {
+     "name": "Port 11",
+     "port_idx": 11,
+     "rx_bytes-r": 40506.75,
+     "tx_bytes-r": 243040.5,
+     "up": true
+    },
+    {
+     "name": "Port 12",
+     "port_idx": 12,
+     "rx_bytes-r": 128021.33333333333,
+     "tx_bytes-r": 768128.0,
+     "up": true
+    },
+    {
+     "name": "Port 13",
+     "port_idx": 13,
+     "rx_bytes-r": 312552.0833333333,
+     "tx_bytes-r": 1875312.5,
+     "up": true
+    },
+    {
+     "name": "Port 14",
+     "port_idx": 14,
+     "rx_bytes-r": 648108.0,
+     "tx_bytes-r": 3888648.0,
+     "up": true
+    }
+   ],
+   "state": 1,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 4860000.0,
+    "tx_bytes-r": 540000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:00",
+    "uplink_remote_port": 2
+   },
+   "uptime": 433234
+  },
+  {
+   "ip": "192.0.2.4",
+   "mac": "02:00:00:01:00:03",
+   "model": "USW Flex",
+   "name": "SW03",
+   "port_table": [
+    {
+     "name": "Port 10",
+     "port_idx": 10,
+     "rx_bytes-r": 40506.75,
+     "tx_bytes-r": 243040.5,
+     "up": true
+    },
+    {
+     "name": "Port 11",
+     "port_idx": 11,
+     "rx_bytes-r": 128021.33333333333,
+     "tx_bytes-r": 768128.0,
+     "up": true
+    },
+    {
+     "name": "Port 12",
+     "port_idx": 12,
+     "rx_bytes-r": 312552.0833333333,
+     "tx_bytes-r": 1875312.5,
+     "up": true
+    },
+    {
+     "name": "Port 13",
+     "port_idx": 13,
+     "rx_bytes-r": 648108.0,
+     "tx_bytes-r": 3888648.0,
+     "up": true
+    },
+    {
+     "name": "Port 14",
+     "port_idx": 14,
+     "rx_bytes-r": 1200700.0833333333,
+     "tx_bytes-r": 7204200.5,
+     "up": true
+    }
+   ],
+   "state": 1,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 11520000.0,
+    "tx_bytes-r": 1280000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:00",
+    "uplink_remote_port": 3
+   },
+   "uptime": 519634
+  },
+  {
+   "ip": "192.0.2.5",
+   "mac": "02:00:00:01:00:04",
+   "model": "USW Flex",
+   "name": "SW04",
+   "port_table": [
+    {
+     "name": "Port 10",
+     "port_idx": 10,
+     "rx_bytes-r": 128021.33333333333,
+     "tx_bytes-r": 768128.0,
+     "up": true
+    },
+    {
+     "name": "Port 11",
+     "port_idx": 11,
+     "rx_bytes-r": 312552.0833333333,
+     "tx_bytes-r": 1875312.5,
+     "up": true
+    },
+    {
+     "name": "Port 12",
+     "port_idx": 12,
+     "rx_bytes-r": 648108.0,
+     "tx_bytes-r": 3888648.0,
+     "up": true
+    },
+    {
+     "name": "Port 13",
+     "port_idx": 13,
+     "rx_bytes-r": 1200700.0833333333,
+     "tx_bytes-r": 7204200.5,
+     "up": true
+    },
+    {
+     "name": "Port 14",
+     "port_idx": 14,
+     "rx_bytes-r": 500.0833333333333,
+     "tx_bytes-r": 3000.5,
+     "up": true
+    }
+   ],
+   "state": 1,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 22500000.0,
+    "tx_bytes-r": 2500000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:01",
+    "uplink_remote_port": 5
+   },
+   "uptime": 606034
+  },
+  {
+   "ip": "192.0.2.6",
+   "mac": "02:00:00:01:00:05",
+   "model": "USW Flex",
+   "name": "SW05",
+   "port_table": [
+    {
+     "name": "Port 10",
+     "port_idx": 10,
+     "rx_bytes-r": 312552.0833333333,
+     "tx_bytes-r": 1875312.5,
+     "up": true
+    },
+    {
+     "name": "Port 11",
+     "port_idx": 11,
+     "rx_bytes-r": 648108.0,
+     "tx_bytes-r": 3888648.0,
+     "up": true
+    },
+    {
+     "name": "Port 12",
+     "port_idx": 12,
+     "rx_bytes-r": 1200700.0833333333,
+     "tx_bytes-r": 7204200.5,
+     "up": true
+    },
+    {
+     "name": "Port 13",
+     "port_idx": 13,
+     "rx_bytes-r": 500.0833333333333,
+     "tx_bytes-r": 3000.5,
+     "up": true
+    },
+    {
+     "name": "Port 14",
+     "port_idx": 14,
+     "rx_bytes-r": 8001.333333333333,
+     "tx_bytes-r": 48008.0,
+     "up": true
+    },
+    {
+     "name": "Port 14",
+     "port_idx": 14,
+     "rx_bytes-r": 40506.75,
+     "tx_bytes-r": 243040.5,
+     "up": true
+    }
+   ],
+   "state": 1,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 180000.0,
+    "tx_bytes-r": 20000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:01",
+    "uplink_remote_port": 6
+   },
+   "uptime": 692434
+  },
+  {
+   "ip": "192.0.2.7",
+   "mac": "02:00:00:01:00:06",
+   "model": "USW Flex",
+   "name": "SW06",
+   "port_table": [
+    {
+     "name": "Port 10",
+     "port_idx": 10,
+     "rx_bytes-r": 648108.0,
+     "tx_bytes-r": 3888648.0,
+     "up": true
+    },
+    {
+     "name": "Port 11",
+     "port_idx": 11,
+     "rx_bytes-r": 1200700.0833333333,
+     "tx_bytes-r": 7204200.5,
+     "up": true
+    },
+    {
+     "name": "Port 12",
+     "port_idx": 12,
+     "rx_bytes-r": 500.0833333333333,
+     "tx_bytes-r": 3000.5,
+     "up": true
+    },
+    {
+     "name": "Port 13",
+     "port_idx": 13,
+     "rx_bytes-r": 8001.333333333333,
+     "tx_bytes-r": 48008.0,
+     "up": true
+    }
+   ],
+   "state": 1,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 1440000.0,
+    "tx_bytes-r": 160000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:02",
+    "uplink_remote_port": 7
+   },
+   "uptime": 778834
+  },
+  {
+   "ip": "192.0.2.8",
+   "mac": "02:00:00:01:00:07",
+   "model": "USW Flex",
+   "name": "SW07",
+   "port_table": [
+    {
+     "name": "Port 10",
+     "port_idx": 10,
+     "rx_bytes-r": 1200700.0833333333,
+     "tx_bytes-r": 7204200.5,
+     "up": true
+    },
+    {
+     "name": "Port 11",
+     "port_idx": 11,
+     "rx_bytes-r": 500.0833333333333,
+     "tx_bytes-r": 3000.5,
+     "up": true
+    },
+    {
+     "name": "Port 12",
+     "port_idx": 12,
+     "rx_bytes-r": 8001.333333333333,
+     "tx_bytes-r": 48008.0,
+     "up": true
+    },
+    {
+     "name": "Port 13",
+     "port_idx": 13,
+     "rx_bytes-r": 40506.75,
+     "tx_bytes-r": 243040.5,
+     "up": true
+    }
+   ],
+   "state": 1,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 4860000.0,
+    "tx_bytes-r": 540000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:03",
+    "uplink_remote_port": 5
+   },
+   "uptime": 865234
+  },
+  {
+   "ip": "192.0.2.9",
+   "mac": "02:00:00:01:00:08",
+   "model": "USW Flex",
+   "name": "SW08",
+   "port_table": [
+    {
+     "name": "Port 10",
+     "port_idx": 10,
+     "rx_bytes-r": 500.0833333333333,
+     "tx_bytes-r": 3000.5,
+     "up": true
+    },
+    {
+     "name": "Port 11",
+     "port_idx": 11,
+     "rx_bytes-r": 8001.333333333333,
+     "tx_bytes-r": 48008.0,
+     "up": true
+    },
+    {
+     "name": "Port 12",
+     "port_idx": 12,
+     "rx_bytes-r": 40506.75,
+     "tx_bytes-r": 243040.5,
+     "up": true
+    },
+    {
+     "name": "Port 13",
+     "port_idx": 13,
+     "rx_bytes-r": 128021.33333333333,
+     "tx_bytes-r": 768128.0,
+     "up": true
+    }
+   ],
+   "state": 1,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 11520000.0,
+    "tx_bytes-r": 1280000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:06",
+    "uplink_remote_port": 2
+   },
+   "uptime": 951634
+  },
+  {
+   "ip": "192.0.2.10",
+   "mac": "02:00:00:01:00:09",
+   "model": "U6 Lite",
+   "name": "AP-Attic",
+   "port_table": [],
+   "state": 1,
+   "type": "uap",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 22500000.0,
+    "tx_bytes-r": 2500000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:01",
+    "uplink_remote_port": 8
+   },
+   "uptime": 1038034
+  },
+  {
+   "ip": "192.0.2.11",
+   "mac": "02:00:00:01:00:0a",
+   "model": "U6 Lite",
+   "name": "AP-Hall",
+   "port_table": [],
+   "state": 1,
+   "type": "uap",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 180000.0,
+    "tx_bytes-r": 20000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:02",
+    "uplink_remote_port": 8
+   },
+   "uptime": 1124434
+  },
+  {
+   "ip": "192.0.2.12",
+   "mac": "02:00:00:01:00:0b",
+   "model": "U6 Lite",
+   "name": "AP-Office",
+   "port_table": [],
+   "state": 1,
+   "type": "uap",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 1440000.0,
+    "tx_bytes-r": 160000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:03",
+    "uplink_remote_port": 8
+   },
+   "uptime": 1210834
+  },
+  {
+   "ip": "192.0.2.13",
+   "mac": "02:00:00:01:00:0c",
+   "model": "U6 Lite",
+   "name": "AP-Garden",
+   "port_table": [],
+   "state": 1,
+   "type": "uap",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 4860000.0,
+    "tx_bytes-r": 540000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:07",
+    "uplink_remote_port": 4
+   },
+   "uptime": 1297234
+  },
+  {
+   "ip": "192.0.2.14",
+   "mac": "02:00:00:01:00:0d",
+   "model": "U6 Lite",
+   "name": "AP-Garage",
+   "port_table": [],
+   "state": 1,
+   "type": "uap",
+   "uplink": {
+    "port_idx": 1,
+    "rx_bytes-r": 11520000.0,
+    "tx_bytes-r": 1280000.0,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:05",
+    "uplink_remote_port": 4
+   },
+   "uptime": 1383634
+  },
+  {
+   "ip": "192.0.2.15",
+   "mac": "02:00:00:01:00:0e",
+   "model": "USW Flex",
+   "name": "SW09",
+   "port_table": [],
+   "state": 0,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:01",
+    "uplink_remote_port": 9
+   }
+  },
+  {
+   "ip": "192.0.2.16",
+   "mac": "02:00:00:01:00:0f",
+   "model": "USW Flex",
+   "name": "SW10",
+   "port_table": [],
+   "state": 0,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:01",
+    "uplink_remote_port": 10
+   }
+  },
+  {
+   "ip": "192.0.2.17",
+   "mac": "02:00:00:01:00:10",
+   "model": "USW Flex",
+   "name": "SW11",
+   "port_table": [],
+   "state": 0,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:02",
+    "uplink_remote_port": 9
+   }
+  },
+  {
+   "ip": "192.0.2.18",
+   "mac": "02:00:00:01:00:11",
+   "model": "USW Flex",
+   "name": "SW12",
+   "port_table": [],
+   "state": 0,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:03",
+    "uplink_remote_port": 9
+   }
+  },
+  {
+   "ip": "192.0.2.19",
+   "mac": "02:00:00:01:00:12",
+   "model": "USW Flex",
+   "name": "SW13",
+   "port_table": [],
+   "state": 0,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:04",
+    "uplink_remote_port": 2
+   }
+  },
+  {
+   "ip": "192.0.2.20",
+   "mac": "02:00:00:01:00:13",
+   "model": "USW Flex",
+   "name": "SW14",
+   "port_table": [],
+   "state": 0,
+   "type": "usw",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:07",
+    "uplink_remote_port": 2
+   }
+  },
+  {
+   "ip": "192.0.2.21",
+   "mac": "02:00:00:01:00:14",
+   "model": "USW Flex",
+   "name": "SW15",
+   "port_table": [],
+   "state": 0,
+   "type": "usw"
+  },
+  {
+   "ip": "192.0.2.22",
+   "mac": "02:00:00:01:00:15",
+   "model": "U6 Lite",
+   "name": "AP-Shed",
+   "port_table": [],
+   "state": 0,
+   "type": "uap",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:07",
+    "uplink_remote_port": 6
+   }
+  },
+  {
+   "ip": "192.0.2.23",
+   "mac": "02:00:00:01:00:16",
+   "model": "U6 Lite",
+   "name": "AP-Guest",
+   "port_table": [],
+   "state": 0,
+   "type": "uap",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:02",
+    "uplink_remote_port": 10
+   }
+  },
+  {
+   "ip": "192.0.2.24",
+   "mac": "02:00:00:01:00:17",
+   "model": "U6 Lite",
+   "name": "AP-Porch",
+   "port_table": [],
+   "state": 0,
+   "type": "uap",
+   "uplink": {
+    "port_idx": 1,
+    "type": "wire",
+    "uplink_mac": "02:00:00:01:00:05",
+    "uplink_remote_port": 6
+   }
+  }
+ ],
+ "meta": {
+  "rc": "ok"
+ }
+}

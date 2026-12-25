@@ -1,0 +1,77 @@
+{
+ "count": 4,
+ "data": [
+  {
+   "features": [
+    "switching"
+   ],
+   "firmwareUpdatable": false,
+   "firmwareVersion": "",
+   "id": "00000000-0000-4000-8000-000000000001",
+   "interfaces": [
+    "ports"
+   ],
+   "ipAddress": "192.0.2.1",
+   "macAddress": "02:00:00:00:00:01",
+   "model": "",
+   "name": "device-01",
+   "state": "ONLINE",
+   "supported": false
+  },
+  {
+   "features": [
+    "accessPoint"
+   ],
+   "firmwareUpdatable": false,
+   "firmwareVersion": "",
+   "id": "00000000-0000-4000-8000-000000000002",
+   "interfaces": [
+    "ports",
+    "radios"
+   ],
+   "ipAddress": "192.0.2.2",
+   "macAddress": "02:00:00:00:00:02",
+   "model": "",
+   "name": "device-02",
+   "state": "ONLINE",
+   "supported": false
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "firmwareUpdatable": false,
+   "firmwareVersion": "",
+   "id": "00000000-0000-4000-8000-000000000003",
+   "interfaces": [
+    "ports"
+   ],
+   "ipAddress": "192.0.2.3",
+   "macAddress": "02:00:00:00:00:03",
+   "model": "",
+   "name": "device-03",
+   "state": "OFFLINE",
+   "supported": false
+  },
+  {
+   "features": [
+    "switching"
+   ],
+   "firmwareUpdatable": false,
+   "firmwareVersion": "",
+   "id": "00000000-0000-4000-8000-000000000004",
+   "interfaces": [
+    "ports"
+   ],
+   "ipAddress": "192.0.2.4",
+   "macAddress": "02:00:00:00:00:04",
+   "model": "",
+   "name": "device-04",
+   "state": "ONLINE",
+   "supported": false
+  }
+ ],
+ "limit": 200,
+ "offset": 0,
+ "totalCount": 4
+}

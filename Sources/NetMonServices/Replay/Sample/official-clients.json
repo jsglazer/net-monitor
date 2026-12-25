@@ -1,0 +1,884 @@
+{
+ "count": 73,
+ "data": [
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T11:00:00Z",
+   "id": "00000000-0000-4000-8000-000200000000",
+   "ipAddress": "198.51.100.10",
+   "macAddress": "02:00:00:02:00:00",
+   "name": "desktop-01",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000001"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T09:58:43Z",
+   "id": "00000000-0000-4000-8000-000200000001",
+   "ipAddress": "198.51.100.11",
+   "macAddress": "02:00:00:02:00:01",
+   "name": "nas-02",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000002"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T08:57:26Z",
+   "id": "00000000-0000-4000-8000-000200000002",
+   "ipAddress": "198.51.100.12",
+   "macAddress": "02:00:00:02:00:02",
+   "name": "printer-03",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000003"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T07:56:09Z",
+   "id": "00000000-0000-4000-8000-000200000003",
+   "ipAddress": "198.51.100.13",
+   "macAddress": "02:00:00:02:00:03",
+   "name": "tv-04",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000004"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T06:54:52Z",
+   "id": "00000000-0000-4000-8000-000200000004",
+   "ipAddress": "198.51.100.14",
+   "macAddress": "02:00:00:02:00:04",
+   "name": "pihole-05",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000005"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T05:53:35Z",
+   "id": "00000000-0000-4000-8000-000200000005",
+   "ipAddress": "198.51.100.15",
+   "macAddress": "02:00:00:02:00:05",
+   "name": "camera-06",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000006"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T04:52:18Z",
+   "id": "00000000-0000-4000-8000-000200000006",
+   "ipAddress": "198.51.100.16",
+   "macAddress": "02:00:00:02:00:06",
+   "name": "console-07",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000007"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T03:51:01Z",
+   "id": "00000000-0000-4000-8000-000200000007",
+   "ipAddress": "198.51.100.17",
+   "macAddress": "02:00:00:02:00:07",
+   "name": "hub-08",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000008"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T02:49:44Z",
+   "id": "00000000-0000-4000-8000-000200000008",
+   "ipAddress": "198.51.100.18",
+   "macAddress": "02:00:00:02:00:08",
+   "name": "server-09",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000001"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T01:48:27Z",
+   "id": "00000000-0000-4000-8000-000200000009",
+   "ipAddress": "198.51.100.19",
+   "macAddress": "02:00:00:02:00:09",
+   "name": "bridge-10",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000002"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T00:47:10Z",
+   "id": "00000000-0000-4000-8000-000200000010",
+   "ipAddress": "198.51.100.20",
+   "macAddress": "02:00:00:02:00:0a",
+   "name": "desktop-11",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000003"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T23:45:53Z",
+   "id": "00000000-0000-4000-8000-000200000011",
+   "ipAddress": "198.51.100.21",
+   "macAddress": "02:00:00:02:00:0b",
+   "name": "nas-12",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000004"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T22:44:36Z",
+   "id": "00000000-0000-4000-8000-000200000012",
+   "ipAddress": "198.51.100.22",
+   "macAddress": "02:00:00:02:00:0c",
+   "name": "printer-13",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000005"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T21:43:19Z",
+   "id": "00000000-0000-4000-8000-000200000013",
+   "ipAddress": "198.51.100.23",
+   "macAddress": "02:00:00:02:00:0d",
+   "name": "tv-14",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000006"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T20:42:02Z",
+   "id": "00000000-0000-4000-8000-000200000014",
+   "ipAddress": "198.51.100.24",
+   "macAddress": "02:00:00:02:00:0e",
+   "name": "pihole-15",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000007"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T19:40:45Z",
+   "id": "00000000-0000-4000-8000-000200000015",
+   "ipAddress": "198.51.100.25",
+   "macAddress": "02:00:00:02:00:0f",
+   "name": "camera-16",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000008"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T18:39:28Z",
+   "id": "00000000-0000-4000-8000-000200000016",
+   "ipAddress": "198.51.100.26",
+   "macAddress": "02:00:00:02:00:10",
+   "name": "console-17",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000001"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T17:38:11Z",
+   "id": "00000000-0000-4000-8000-000200000017",
+   "ipAddress": "198.51.100.27",
+   "macAddress": "02:00:00:02:00:11",
+   "name": "hub-18",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000002"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T16:36:54Z",
+   "id": "00000000-0000-4000-8000-000200000018",
+   "ipAddress": "198.51.100.28",
+   "macAddress": "02:00:00:02:00:12",
+   "name": "server-19",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000003"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T15:35:37Z",
+   "id": "00000000-0000-4000-8000-000200000019",
+   "ipAddress": "198.51.100.29",
+   "macAddress": "02:00:00:02:00:13",
+   "name": "bridge-20",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000004"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T14:34:20Z",
+   "id": "00000000-0000-4000-8000-000200000020",
+   "ipAddress": "198.51.100.30",
+   "macAddress": "02:00:00:02:00:14",
+   "name": "desktop-21",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000005"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T13:33:03Z",
+   "id": "00000000-0000-4000-8000-000200000021",
+   "ipAddress": "198.51.100.31",
+   "macAddress": "02:00:00:02:00:15",
+   "name": "nas-22",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000006"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T12:31:46Z",
+   "id": "00000000-0000-4000-8000-000200000022",
+   "ipAddress": "198.51.100.32",
+   "macAddress": "02:00:00:02:00:16",
+   "name": "printer-23",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000007"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T11:30:29Z",
+   "id": "00000000-0000-4000-8000-000200000023",
+   "ipAddress": "198.51.100.33",
+   "macAddress": "02:00:00:02:00:17",
+   "name": "tv-24",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000008"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T10:29:12Z",
+   "id": "00000000-0000-4000-8000-000200000024",
+   "ipAddress": "198.51.100.34",
+   "macAddress": "02:00:00:02:00:18",
+   "name": "pihole-25",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000001"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T09:27:55Z",
+   "id": "00000000-0000-4000-8000-000200000025",
+   "ipAddress": "198.51.100.35",
+   "macAddress": "02:00:00:02:00:19",
+   "name": "camera-26",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000002"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T08:26:38Z",
+   "id": "00000000-0000-4000-8000-000200000026",
+   "ipAddress": "198.51.100.36",
+   "macAddress": "02:00:00:02:00:1a",
+   "name": "console-27",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000003"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T07:25:21Z",
+   "id": "00000000-0000-4000-8000-000200000027",
+   "ipAddress": "198.51.100.37",
+   "macAddress": "02:00:00:02:00:1b",
+   "name": "hub-28",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000004"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T06:24:04Z",
+   "id": "00000000-0000-4000-8000-000200000028",
+   "ipAddress": "198.51.100.38",
+   "macAddress": "02:00:00:02:00:1c",
+   "name": "server-29",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000005"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T05:22:47Z",
+   "id": "00000000-0000-4000-8000-000200000029",
+   "ipAddress": "198.51.100.39",
+   "macAddress": "02:00:00:02:00:1d",
+   "name": "bridge-30",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000006"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T04:21:30Z",
+   "id": "00000000-0000-4000-8000-000200000030",
+   "ipAddress": "198.51.100.40",
+   "macAddress": "02:00:00:02:00:1e",
+   "name": "desktop-31",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000007"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T03:20:13Z",
+   "id": "00000000-0000-4000-8000-000200000031",
+   "ipAddress": "198.51.100.41",
+   "macAddress": "02:00:00:02:00:1f",
+   "name": "nas-32",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000008"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T02:18:56Z",
+   "id": "00000000-0000-4000-8000-000200000032",
+   "ipAddress": "198.51.100.42",
+   "macAddress": "02:00:00:02:00:20",
+   "name": "printer-33",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000001"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T01:17:39Z",
+   "id": "00000000-0000-4000-8000-000200000033",
+   "ipAddress": "198.51.100.43",
+   "macAddress": "02:00:00:02:00:21",
+   "name": "tv-34",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000002"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-24T00:16:22Z",
+   "id": "00000000-0000-4000-8000-000200000034",
+   "ipAddress": "198.51.100.44",
+   "macAddress": "02:00:00:02:00:22",
+   "name": "pihole-35",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000003"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T23:15:05Z",
+   "id": "00000000-0000-4000-8000-000200000035",
+   "ipAddress": "198.51.100.45",
+   "macAddress": "02:00:00:02:00:23",
+   "name": "camera-36",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000004"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T22:13:48Z",
+   "id": "00000000-0000-4000-8000-000200000036",
+   "ipAddress": "198.51.100.46",
+   "macAddress": "02:00:00:02:00:24",
+   "name": "console-37",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000005"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T21:12:31Z",
+   "id": "00000000-0000-4000-8000-000200000037",
+   "ipAddress": "198.51.100.47",
+   "macAddress": "02:00:00:02:00:25",
+   "name": "hub-38",
+   "type": "WIRED",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000005"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T20:11:14Z",
+   "id": "00000000-0000-4000-8000-000200000038",
+   "ipAddress": "198.51.100.48",
+   "macAddress": "02:00:00:02:00:26",
+   "name": "macbook",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T19:09:57Z",
+   "id": "00000000-0000-4000-8000-000200000039",
+   "ipAddress": "198.51.100.49",
+   "macAddress": "02:00:00:02:00:27",
+   "name": "thermostat-40",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T11:58:20Z",
+   "id": "00000000-0000-4000-8000-000200000040",
+   "ipAddress": "198.51.100.50",
+   "macAddress": "02:00:00:02:00:28",
+   "name": "laptop-41",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000009"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T17:07:23Z",
+   "id": "00000000-0000-4000-8000-000200000041",
+   "ipAddress": "198.51.100.51",
+   "macAddress": "02:00:00:02:00:29",
+   "name": "phone-42",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T16:06:06Z",
+   "id": "00000000-0000-4000-8000-000200000042",
+   "ipAddress": "198.51.100.52",
+   "macAddress": "02:00:00:02:00:2a",
+   "name": "tablet-43",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T15:04:49Z",
+   "id": "00000000-0000-4000-8000-000200000043",
+   "ipAddress": "198.51.100.53",
+   "macAddress": "02:00:00:02:00:2b",
+   "name": "speaker-44",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T14:03:32Z",
+   "id": "00000000-0000-4000-8000-000200000044",
+   "ipAddress": "198.51.100.54",
+   "macAddress": "02:00:00:02:00:2c",
+   "name": "bulb-45",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T13:02:15Z",
+   "id": "00000000-0000-4000-8000-000200000045",
+   "ipAddress": "198.51.100.55",
+   "macAddress": "02:00:00:02:00:2d",
+   "name": "sensor-46",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000009"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T12:00:58Z",
+   "id": "00000000-0000-4000-8000-000200000046",
+   "ipAddress": "198.51.100.56",
+   "macAddress": "02:00:00:02:00:2e",
+   "name": "watch-47",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T10:59:41Z",
+   "id": "00000000-0000-4000-8000-000200000047",
+   "ipAddress": "198.51.100.57",
+   "macAddress": "02:00:00:02:00:2f",
+   "name": "thermostat-48",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T09:58:24Z",
+   "id": "00000000-0000-4000-8000-000200000048",
+   "ipAddress": "198.51.100.58",
+   "macAddress": "02:00:00:02:00:30",
+   "name": "laptop-49",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T08:57:07Z",
+   "id": "00000000-0000-4000-8000-000200000049",
+   "ipAddress": "198.51.100.59",
+   "macAddress": "02:00:00:02:00:31",
+   "name": "phone-50",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T07:55:50Z",
+   "id": "00000000-0000-4000-8000-000200000050",
+   "ipAddress": "198.51.100.60",
+   "macAddress": "02:00:00:02:00:32",
+   "name": "tablet-51",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000009"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T06:54:33Z",
+   "id": "00000000-0000-4000-8000-000200000051",
+   "ipAddress": "198.51.100.61",
+   "macAddress": "02:00:00:02:00:33",
+   "name": "speaker-52",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T05:53:16Z",
+   "id": "00000000-0000-4000-8000-000200000052",
+   "ipAddress": "198.51.100.62",
+   "macAddress": "02:00:00:02:00:34",
+   "name": "bulb-53",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T04:51:59Z",
+   "id": "00000000-0000-4000-8000-000200000053",
+   "ipAddress": "198.51.100.63",
+   "macAddress": "02:00:00:02:00:35",
+   "name": "sensor-54",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T03:50:42Z",
+   "id": "00000000-0000-4000-8000-000200000054",
+   "ipAddress": "198.51.100.64",
+   "macAddress": "02:00:00:02:00:36",
+   "name": "watch-55",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T02:49:25Z",
+   "id": "00000000-0000-4000-8000-000200000055",
+   "ipAddress": "198.51.100.65",
+   "macAddress": "02:00:00:02:00:37",
+   "name": "thermostat-56",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000009"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-23T01:48:08Z",
+   "id": "00000000-0000-4000-8000-000200000056",
+   "ipAddress": "198.51.100.66",
+   "macAddress": "02:00:00:02:00:38",
+   "name": "laptop-57",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-25T11:55:20Z",
+   "id": "00000000-0000-4000-8000-000200000057",
+   "ipAddress": "198.51.100.67",
+   "macAddress": "02:00:00:02:00:39",
+   "name": "phone-58",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T23:45:34Z",
+   "id": "00000000-0000-4000-8000-000200000058",
+   "ipAddress": "198.51.100.68",
+   "macAddress": "02:00:00:02:00:3a",
+   "name": "tablet-59",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T22:44:17Z",
+   "id": "00000000-0000-4000-8000-000200000059",
+   "ipAddress": "198.51.100.69",
+   "macAddress": "02:00:00:02:00:3b",
+   "name": "speaker-60",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T21:43:00Z",
+   "id": "00000000-0000-4000-8000-000200000060",
+   "ipAddress": "198.51.100.70",
+   "macAddress": "02:00:00:02:00:3c",
+   "name": "bulb-61",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000009"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T20:41:43Z",
+   "id": "00000000-0000-4000-8000-000200000061",
+   "ipAddress": "198.51.100.71",
+   "macAddress": "02:00:00:02:00:3d",
+   "name": "sensor-62",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T19:40:26Z",
+   "id": "00000000-0000-4000-8000-000200000062",
+   "ipAddress": "198.51.100.72",
+   "macAddress": "02:00:00:02:00:3e",
+   "name": "watch-63",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T18:39:09Z",
+   "id": "00000000-0000-4000-8000-000200000063",
+   "ipAddress": "198.51.100.73",
+   "macAddress": "02:00:00:02:00:3f",
+   "name": "thermostat-64",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T17:37:52Z",
+   "id": "00000000-0000-4000-8000-000200000064",
+   "ipAddress": "198.51.100.74",
+   "macAddress": "02:00:00:02:00:40",
+   "name": "laptop-65",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T16:36:35Z",
+   "id": "00000000-0000-4000-8000-000200000065",
+   "ipAddress": "198.51.100.75",
+   "macAddress": "02:00:00:02:00:41",
+   "name": "phone-66",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000009"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T15:35:18Z",
+   "id": "00000000-0000-4000-8000-000200000066",
+   "ipAddress": "198.51.100.76",
+   "macAddress": "02:00:00:02:00:42",
+   "name": "tablet-67",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T14:34:01Z",
+   "id": "00000000-0000-4000-8000-000200000067",
+   "ipAddress": "198.51.100.77",
+   "macAddress": "02:00:00:02:00:43",
+   "name": "speaker-68",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T13:32:44Z",
+   "id": "00000000-0000-4000-8000-000200000068",
+   "ipAddress": "198.51.100.78",
+   "macAddress": "02:00:00:02:00:44",
+   "name": "bulb-69",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T12:31:27Z",
+   "id": "00000000-0000-4000-8000-000200000069",
+   "ipAddress": "198.51.100.79",
+   "macAddress": "02:00:00:02:00:45",
+   "name": "sensor-70",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T11:30:10Z",
+   "id": "00000000-0000-4000-8000-000200000070",
+   "ipAddress": "198.51.100.80",
+   "macAddress": "02:00:00:02:00:46",
+   "name": "watch-71",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000009"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T10:28:53Z",
+   "id": "00000000-0000-4000-8000-000200000071",
+   "ipAddress": "198.51.100.81",
+   "macAddress": "02:00:00:02:00:47",
+   "name": "thermostat-72",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000010"
+  },
+  {
+   "access": {
+    "type": "DEFAULT"
+   },
+   "connectedAt": "2025-12-22T09:27:36Z",
+   "id": "00000000-0000-4000-8000-000200000072",
+   "ipAddress": "198.51.100.82",
+   "macAddress": "02:00:00:02:00:48",
+   "name": "laptop-73",
+   "type": "WIRELESS",
+   "uplinkDeviceId": "00000000-0000-4000-8000-000100000013"
+  }
+ ],
+ "limit": 200,
+ "offset": 0,
+ "totalCount": 73
+}

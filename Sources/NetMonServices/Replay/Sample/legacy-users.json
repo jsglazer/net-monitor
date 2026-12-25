@@ -1,0 +1,559 @@
+{
+ "data": [
+  {
+   "hostname": "desktop-01.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.10",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:00"
+  },
+  {
+   "hostname": "nas-02.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.11",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:01"
+  },
+  {
+   "hostname": "printer-03.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.12",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:02"
+  },
+  {
+   "hostname": "tv-04.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.13",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:03"
+  },
+  {
+   "hostname": "pihole-05.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.14",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:04"
+  },
+  {
+   "hostname": "camera-06.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.15",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:05"
+  },
+  {
+   "hostname": "console-07.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.16",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:06"
+  },
+  {
+   "hostname": "hub-08.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.17",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:07"
+  },
+  {
+   "hostname": "server-09.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.18",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:08"
+  },
+  {
+   "hostname": "bridge-10.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.19",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:09"
+  },
+  {
+   "hostname": "desktop-11.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.20",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:0a"
+  },
+  {
+   "hostname": "nas-12.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.21",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:0b"
+  },
+  {
+   "hostname": "printer-13.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.22",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:0c"
+  },
+  {
+   "hostname": "tv-14.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.23",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:0d"
+  },
+  {
+   "hostname": "pihole-15.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.24",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:0e"
+  },
+  {
+   "hostname": "camera-16.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.25",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:0f"
+  },
+  {
+   "hostname": "console-17.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.26",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:10"
+  },
+  {
+   "hostname": "hub-18.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.27",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:11"
+  },
+  {
+   "hostname": "server-19.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.28",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:12"
+  },
+  {
+   "hostname": "bridge-20.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.29",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:13"
+  },
+  {
+   "hostname": "desktop-21.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.30",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:14"
+  },
+  {
+   "hostname": "nas-22.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.31",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:15"
+  },
+  {
+   "hostname": "printer-23.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.32",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:16"
+  },
+  {
+   "hostname": "tv-24.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.33",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:17"
+  },
+  {
+   "hostname": "pihole-25.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.34",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:18"
+  },
+  {
+   "hostname": "camera-26.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.35",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:19"
+  },
+  {
+   "hostname": "console-27.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.36",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:1a"
+  },
+  {
+   "hostname": "hub-28.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.37",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:1b"
+  },
+  {
+   "hostname": "server-29.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.38",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:1c"
+  },
+  {
+   "hostname": "bridge-30.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.39",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:1d"
+  },
+  {
+   "hostname": "desktop-31.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.40",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:1e"
+  },
+  {
+   "hostname": "nas-32.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.41",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:1f"
+  },
+  {
+   "hostname": "printer-33.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.42",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:20"
+  },
+  {
+   "hostname": "tv-34.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.43",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:21"
+  },
+  {
+   "hostname": "pihole-35.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.44",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:22"
+  },
+  {
+   "hostname": "camera-36.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.45",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:23"
+  },
+  {
+   "hostname": "console-37.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.46",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:24"
+  },
+  {
+   "hostname": "hub-38.local",
+   "is_wired": true,
+   "last_ip": "198.51.100.47",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:25"
+  },
+  {
+   "hostname": "macbook.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.48",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:26"
+  },
+  {
+   "hostname": "thermostat-40.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.49",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:27"
+  },
+  {
+   "hostname": "laptop-41.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.50",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:28"
+  },
+  {
+   "hostname": "phone-42.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.51",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:29"
+  },
+  {
+   "hostname": "tablet-43.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.52",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:2a"
+  },
+  {
+   "hostname": "speaker-44.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.53",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:2b"
+  },
+  {
+   "hostname": "bulb-45.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.54",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:2c"
+  },
+  {
+   "hostname": "sensor-46.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.55",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:2d"
+  },
+  {
+   "hostname": "watch-47.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.56",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:2e"
+  },
+  {
+   "hostname": "thermostat-48.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.57",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:2f"
+  },
+  {
+   "hostname": "laptop-49.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.58",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:30"
+  },
+  {
+   "hostname": "phone-50.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.59",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:31"
+  },
+  {
+   "hostname": "tablet-51.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.60",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:32"
+  },
+  {
+   "hostname": "speaker-52.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.61",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:33"
+  },
+  {
+   "hostname": "bulb-53.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.62",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:34"
+  },
+  {
+   "hostname": "sensor-54.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.63",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:35"
+  },
+  {
+   "hostname": "watch-55.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.64",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:36"
+  },
+  {
+   "hostname": "thermostat-56.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.65",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:37"
+  },
+  {
+   "hostname": "laptop-57.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.66",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:38"
+  },
+  {
+   "hostname": "phone-58.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.67",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:39"
+  },
+  {
+   "hostname": "tablet-59.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.68",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:3a"
+  },
+  {
+   "hostname": "speaker-60.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.69",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:3b"
+  },
+  {
+   "hostname": "bulb-61.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.70",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:3c"
+  },
+  {
+   "hostname": "sensor-62.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.71",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:3d"
+  },
+  {
+   "hostname": "watch-63.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.72",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:3e"
+  },
+  {
+   "hostname": "thermostat-64.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.73",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:3f"
+  },
+  {
+   "hostname": "laptop-65.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.74",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:40"
+  },
+  {
+   "hostname": "phone-66.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.75",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:41"
+  },
+  {
+   "hostname": "tablet-67.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.76",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:42"
+  },
+  {
+   "hostname": "speaker-68.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.77",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:43"
+  },
+  {
+   "hostname": "bulb-69.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.78",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:44"
+  },
+  {
+   "hostname": "sensor-70.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.79",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:45"
+  },
+  {
+   "hostname": "watch-71.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.80",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:46"
+  },
+  {
+   "hostname": "thermostat-72.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.81",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:47"
+  },
+  {
+   "hostname": "laptop-73.local",
+   "is_wired": false,
+   "last_ip": "198.51.100.82",
+   "last_seen": 1766664000,
+   "mac": "02:00:00:02:00:48"
+  },
+  {
+   "hostname": "old-laptop",
+   "is_wired": false,
+   "last_ip": "203.0.113.5",
+   "last_seen": 1766404800,
+   "last_uplink_mac": "02:00:00:01:00:09",
+   "mac": "02:00:00:03:00:00"
+  },
+  {
+   "hostname": "guest-phone",
+   "is_wired": false,
+   "last_ip": "203.0.113.6",
+   "last_seen": 1765627200,
+   "last_uplink_mac": "02:00:00:01:00:0a",
+   "mac": "02:00:00:03:00:01"
+  },
+  {
+   "hostname": "spare-tv",
+   "is_wired": true,
+   "last_ip": "203.0.113.7",
+   "last_seen": 1764504000,
+   "last_uplink_mac": "02:00:00:01:00:02",
+   "last_uplink_remote_port": 22,
+   "mac": "02:00:00:03:00:02"
+  },
+  {
+   "hostname": "lost-tag",
+   "is_wired": false,
+   "last_ip": "203.0.113.8",
+   "last_seen": 1765972800,
+   "mac": "02:00:00:03:00:03"
+  },
+  {
+   "hostname": "ancient-pc",
+   "is_wired": true,
+   "last_ip": "203.0.113.9",
+   "last_seen": 1732104000,
+   "last_uplink_mac": "02:00:00:01:00:01",
+   "last_uplink_remote_port": 24,
+   "mac": "02:00:00:03:00:04"
+  }
+ ],
+ "meta": {
+  "rc": "ok"
+ }
+}

@@ -217,14 +217,16 @@ public final class Monitor {
         write(settings, to: .settings)
     }
 
-    public func tidy() {
-        model.tidy()
+    /// - Parameter movesPlaced: also moves what the user placed by hand.
+    public func tidy(aspect: CGFloat = LayoutMetrics.aspect, movesPlaced: Bool = false) {
+        model.tidy(aspect: aspect, movesPlaced: movesPlaced)
+        if movesPlaced { write(model.settings, to: .settings) }
         save()
     }
 
     /// - Parameter isFinal: false while the drag is still going on; nothing is written until it ends.
-    public func move(_ mac: MACAddress, to origin: CGPoint, isFinal: Bool = true) {
-        model.move(mac, to: origin)
+    public func move(_ mac: MACAddress, with others: Set<MACAddress> = [], to origin: CGPoint, isFinal: Bool = true) {
+        model.move(mac, with: others, to: origin)
         guard isFinal else { return }
         write(model.settings, to: .settings)
         write(model.layout, to: .layout)

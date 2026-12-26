@@ -371,15 +371,23 @@ public struct NetworkModel: Sendable {
     }
 
     /// The Tidy command.
-    public mutating func tidy() {
+    ///
+    /// - Parameters:
+    ///   - aspect: the window's width over its height.
+    ///   - movesPlaced: also moves what the user placed by hand, and forgets where that was.
+    public mutating func tidy(aspect: CGFloat = LayoutMetrics.aspect, movesPlaced: Bool = false) {
+        if movesPlaced {
+            for mac in settings.savedPositions.keys { settings[device: mac].position = nil }
+        }
         let names = Dictionary(uniqueKeysWithValues: topology.nodes.keys.map { ($0, name($0)) })
-        layout = LayoutEngine.tidy(topology, names: names, saved: settings.savedPositions)
+        layout = LayoutEngine.tidy(topology, names: names, saved: settings.savedPositions, aspect: aspect)
         layoutRevision += 1
     }
 
-    /// The user dragged a node: it stays there from now on.
-    public mutating func move(_ mac: MACAddress, to origin: CGPoint) {
-        layout = LayoutEngine.move(mac, to: origin, in: layout, topology: topology, saved: settings.savedPositions)
+    /// The user dragged a node, and with it the others selected: they stay there from now on.
+    public mutating func move(_ mac: MACAddress, with others: Set<MACAddress> = [], to origin: CGPoint) {
+        layout = LayoutEngine.move(mac, with: others, to: origin, in: layout, topology: topology, saved: settings.savedPositions)
+        for other in others { settings[device: other].position = layout.placements[other]?.origin }
         settings[device: mac].position = origin
     }
 

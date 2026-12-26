@@ -21,6 +21,8 @@ final class AppModel {
     private(set) var scene = MapScene()
     private(set) var state = ViewState()
     private(set) var camera = Camera()
+    /// The box being dragged on the map, in the view's coordinates.
+    private(set) var box: CGRect?
     var focus = FocusArea.infrastructure
     /// Goes up each time the filter field should take the keyboard.
     private(set) var filterFocusRequests = 0
@@ -67,6 +69,7 @@ final class AppModel {
         monitor.stop()
         self.isReplay = isReplay
         state = ViewState()
+        box = nil
         followsMap = true
         monitor = Self.makeMonitor(isReplay: isReplay)
         monitor.setVisible(isVisible)
@@ -95,23 +98,68 @@ final class AppModel {
 
     func select(_ mac: MACAddress?, from origin: Origin = .list) {
         state.selection = mac
+        state.group = []
         monitor.selection = mac
         let topology = monitor.model.topology
         if let mac, topology.isHub(mac) {
             state.chosenHubs = [mac]
+            state.dimsOthers = true
         } else if origin == .map, let mac, let parent = topology.parents[mac] {
-            state.chosenHubs = [parent]
+            // a client that is already listed changes nothing
+            if state.chosenHubs.isEmpty || !dashboard.clients.contains(where: { $0.mac == mac }) {
+                state.chosenHubs = [parent]
+                state.dimsOthers = false
+            }
         } else if mac == nil {
             state.chosenHubs = []
         }
         refresh()
     }
 
+    /// Selects several devices together. They are not listed or dimmed by hub, only marked, so they can be moved.
+    private func selectGroup(_ macs: Set<MACAddress>) {
+        state.group = macs
+        state.selection = nil
+        monitor.selection = nil
+        state.chosenHubs = []
+        refresh()
+    }
+
+    /// Everything selected, whether one device or several.
+    var allSelected: Set<MACAddress> { state.group.union(state.selection.map { [$0] } ?? []) }
+
+    func isGrouped(_ mac: MACAddress) -> Bool { state.group.contains(mac) }
+
+    /// ⇧-click: adds a device to the selection, or takes it out.
+    func toggleSelected(_ mac: MACAddress) { finishGroup(allSelected.symmetricDifference([mac])) }
+
+    /// Selects what the box touches, along with `kept`.
+    func dragBox(from start: CGPoint, to end: CGPoint, keeping kept: Set<MACAddress>) {
+        let box = CGRect(x: min(start.x, end.x), y: min(start.y, end.y), width: abs(end.x - start.x), height: abs(end.y - start.y))
+        self.box = box
+        let corner = camera.toScene(box.origin)
+        let area = CGRect(x: corner.x, y: corner.y, width: box.width / camera.scale, height: box.height / camera.scale)
+        let macs = kept.union(scene.nodes(in: area))
+        if macs != state.group || state.selection != nil { selectGroup(macs) }
+    }
+
+    func endBox() {
+        box = nil
+        finishGroup(state.group)
+    }
+
+    /// A group of one is an ordinary selection.
+    private func finishGroup(_ macs: Set<MACAddress>) {
+        if macs.count > 1 { selectGroup(macs) } else { select(macs.first, from: .map) }
+    }
+
     /// ⌘-click: list the clients of several switches or access points together.
     func toggleChosen(_ mac: MACAddress) {
         guard monitor.model.topology.isHub(mac) else { return select(mac) }
         state.selection = mac
+        state.group = []
         monitor.selection = mac
+        state.dimsOthers = true
         if state.chosenHubs.remove(mac) == nil { state.chosenHubs.insert(mac) }
         refresh()
     }
@@ -196,12 +244,14 @@ final class AppModel {
     func move(_ mac: MACAddress, to origin: CGPoint, isFinal: Bool) {
         // the map must not rescale under the pointer
         followsMap = false
-        monitor.move(mac, to: origin, isFinal: isFinal)
+        monitor.move(mac, with: isGrouped(mac) ? state.group.subtracting([mac]) : [], to: origin, isFinal: isFinal)
         refresh()
     }
 
-    func tidy() {
-        monitor.tidy()
+    /// - Parameter movesPlaced: also moves what the user placed by hand.
+    func tidy(movesPlaced: Bool = false) {
+        let aspect = mapSize.height > 0 ? min(max(mapSize.width / mapSize.height, 1.2), 2.6) : LayoutMetrics.aspect
+        monitor.tidy(aspect: aspect, movesPlaced: movesPlaced)
         refresh()
         fit()
     }
@@ -224,6 +274,22 @@ final class AppModel {
     var hidesOffline: Bool {
         get { monitor.settings.hidesOffline }
         set { change { $0.hidesOffline = newValue } }
+    }
+
+    var hubReach: HubReach {
+        get { monitor.settings.hubReach }
+        set { change { $0.hubReach = newValue } }
+    }
+
+    /// How many devices Tidy leaves where the user put them.
+    var placedCount: Int { monitor.settings.savedPositions.count }
+
+    /// Lets Tidy move the selected devices again.
+    func releaseGroup() {
+        let group = state.group
+        change { settings in
+            for mac in group { settings[device: mac].position = nil }
+        }
     }
 
     func rename(_ mac: MACAddress, _ name: String) {

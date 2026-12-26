@@ -9,6 +9,8 @@ struct RootView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            ViewBar(model: model)
+            theme.color("border").frame(height: 1)
             HSplitView {
                 if Pane.allCases.contains(where: model.shows) {
                     Sidebar(model: model).frame(minWidth: 310, idealWidth: 340, maxWidth: 460)
@@ -40,7 +42,7 @@ struct FilterBar: View {
 
     var body: some View {
         HStack(spacing: theme.space) {
-            Text("/").foregroundStyle(theme.color("muted"))
+            Text("/").foregroundStyle(model.dashboard.filter.isActive ? theme.filterHighlight : theme.color("muted"))
             TextField("on SW02    path macbook.local    uptime < 0:05:00    or a name, IP or MAC", text: Binding(
                 get: { model.filterText }, set: { model.filterText = $0 }
             ))
@@ -56,7 +58,7 @@ struct FilterBar: View {
             if let message = model.dashboard.filter.message {
                 Text(message).foregroundStyle(theme.color("warning")).lineLimit(1)
             } else if model.dashboard.filter.isActive {
-                Text("\(model.dashboard.filter.matches.count) matching").foregroundStyle(theme.color("muted"))
+                Text("\(model.dashboard.filter.matches.count) matching").foregroundStyle(theme.filterHighlight)
             }
             Menu("Filters") {
                 ForEach(model.monitor.settings.filters) { saved in
@@ -75,6 +77,7 @@ struct FilterBar: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
         .background(theme.color("panel"))
+        .overlay(alignment: .bottom) { if model.dashboard.filter.isActive { theme.filterHighlight.frame(height: 2) } }
         .onChange(of: model.filterFocusRequests) { isFocused = true }
         .alert("Save this filter as", isPresented: $isNaming) {
             TextField("Name", text: $name)

@@ -14,6 +14,7 @@ final class MapInputView: NSView {
     private enum Drag {
         case pan
         case node(MACAddress, grab: CGSize)
+        case box(keeping: Set<MACAddress>)
     }
 
     /// Movement below this is a click.
@@ -107,10 +108,21 @@ final class MapInputView: NSView {
         let place = model.camera.toScene(dragStart)
         guard let node = model.dashboard.scene.nodes.last(where: { $0.frame.contains(place) }) else {
             if event.clickCount == 2 { model.fit() }
-            drag = .pan
+            let isPanning = event.modifierFlags.contains(.option)
+            drag = isPanning ? .pan : .box(keeping: event.modifierFlags.contains(.shift) ? model.allSelected : [])
             return
         }
-        if event.modifierFlags.contains(.command) { model.toggleChosen(node.mac) } else { model.select(node.mac, from: .map) }
+        if event.modifierFlags.contains(.shift) {
+            model.toggleSelected(node.mac)
+            drag = nil
+            return
+        }
+        if event.modifierFlags.contains(.command) {
+            model.toggleChosen(node.mac)
+        } else if !model.isGrouped(node.mac) {
+            // one of a group stays in it, so that dragging it moves them all
+            model.select(node.mac, from: .map)
+        }
         drag = .node(node.mac, grab: CGSize(width: place.x - node.frame.minX, height: place.y - node.frame.minY))
     }
 
@@ -121,15 +133,28 @@ final class MapInputView: NSView {
         switch drag {
         case .pan: model.pan(by: CGSize(width: event.deltaX, height: event.deltaY))
         case .node(let mac, let grab): move(mac, grab, to: now, isFinal: false)
+        case .box(let kept): model.dragBox(from: dragStart, to: now, keeping: kept)
         case nil: break
         }
     }
 
     override func mouseUp(with event: NSEvent) {
-        if case .node(let mac, let grab) = drag, hasMoved { move(mac, grab, to: point(event), isFinal: true) }
-        if case .pan = drag, !hasMoved, event.clickCount == 1 { model.select(nil) }
+        switch drag {
+        case .node(let mac, let grab):
+            if hasMoved {
+                move(mac, grab, to: point(event), isFinal: true)
+            } else if model.isGrouped(mac) {
+                model.select(mac, from: .map)
+            }
+        case .box(let kept):
+            if hasMoved { model.endBox() } else if event.clickCount == 1, kept.isEmpty { model.select(nil) }
+        case .pan, nil: break
+        }
         drag = nil
     }
+
+    /// The middle button pans, for a mouse without a trackpad's scrolling.
+    override func otherMouseDragged(with event: NSEvent) { model.pan(by: CGSize(width: event.deltaX, height: event.deltaY)) }
 
     private func move(_ mac: MACAddress, _ grab: CGSize, to point: CGPoint, isFinal: Bool) {
         let place = model.camera.toScene(point)

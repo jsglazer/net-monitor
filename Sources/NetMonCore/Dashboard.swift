@@ -4,8 +4,13 @@ import Foundation
 /// What the user has chosen on screen.
 public struct ViewState: Equatable, Sendable {
     public var selection: MACAddress?
+    /// Devices selected together, by dragging a box or with ⇧-click. Empty while a single device is selected.
+    public var group: Set<MACAddress> = []
     /// The switches and access points whose clients the Clients pane lists. Empty lists every client.
     public var chosenHubs: Set<MACAddress> = []
+    /// True when the user chose the hubs themselves, so the map dims everything else. False when they are only the
+    /// parent of a client that was clicked.
+    public var dimsOthers = false
     public var filterText = ""
 
     public init() {}
@@ -41,15 +46,27 @@ public struct Dashboard: Equatable, Sendable {
         infrastructure = listed.filter(\.isInfrastructure).sorted(by: Self.infrastructureOrder)
         let chosen = state.chosenHubs.filter(topology.isHub)
         let showsAll = filter.isActive || chosen.isEmpty
-        let attached = topology.clients(ofAny: chosen)
+        let reach = model.settings.hubReach == .downstream ? topology.withDownstreamHubs(chosen) : chosen
+        let attached = topology.clients(ofAny: reach)
         clients = listed.filter { !$0.role.isHub && (showsAll || attached.contains($0.mac)) }.sorted(by: Self.clientOrder)
-        clientsTitle = filter.isActive ? "matching" : chosen.isEmpty ? "all" : chosen.map(model.name).sorted().joined(separator: ", ")
+        let chosenNames = chosen.map(model.name).sorted().joined(separator: ", ") + (reach == chosen ? "" : " and below")
+        clientsTitle = filter.isActive ? "matching" : chosen.isEmpty ? "all" : chosenNames
 
         if let selection = state.selection {
             selected = views[selection]
             if selected != nil { info = model.info(selection, at: now) }
         }
-        scene = MapScene(model, views, filter: filter, hidden: hidden, selection: state.selection, at: now)
+        var lit: Set<MACAddress>?
+        if filter.isActive {
+            lit = filter.lit
+        } else if state.dimsOthers, !chosen.isEmpty {
+            lit = reach.union(reach.flatMap { topology.children[$0] ?? [] })
+        }
+        let marks = MapScene.Marks(
+            lit: lit, matches: filter.isActive ? filter.matches : [], hidden: hidden,
+            selected: state.group.union(state.selection.map { [$0] } ?? [])
+        )
+        scene = MapScene(model, views, marks, at: now)
     }
 
     /// Offline devices, except those with something visible attached.

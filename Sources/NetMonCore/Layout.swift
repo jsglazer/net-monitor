@@ -27,15 +27,17 @@ public enum LayoutMetrics {
     /// Between clients in a block. Links run through these gaps.
     static let clientGap = CGSize(width: 12, height: 14)
     static let rowGap: CGFloat = 26
+    /// How far the search for a free spot goes to the right.
     static let mostColumns = 4
     static let unplacedColumns = 8
     static let unplacedGap: CGFloat = 90
 
     public static func size(isHub: Bool) -> CGSize { isHub ? hub : client }
     static var cell: CGSize { CGSize(width: client.width + clientGap.width, height: client.height + clientGap.height) }
-
-    /// Blocks grow wider as they grow taller.
-    static func columns(_ count: Int) -> Int { min(mostColumns, max(1, Int((Double(count) / 2).squareRoot().rounded(.up)))) }
+    /// How far below its hub's top edge the first row of clients starts.
+    static let inset = (hub.height - client.height) / 2
+    /// The aspect ratio Tidy aims for when the window's is unknown.
+    public static let aspect: CGFloat = 1.6
 }
 
 /// A pure function from topology, previous positions and saved positions to new positions (D11).
@@ -70,30 +72,47 @@ public enum LayoutEngine {
 
     /// Rearranges everything except the nodes the user placed by hand.
     ///
-    /// - Parameter names: sorts siblings by name; without one, by MAC.
-    public static func tidy(_ topology: Topology, names: [MACAddress: String], saved: [MACAddress: CGPoint]) -> MapLayout {
-        var ideal = TidyPlan(topology, names: names)
-        ideal.run()
+    /// - Parameters:
+    ///   - names: sorts siblings by name; without one, by MAC.
+    ///   - aspect: the width over height to fill.
+    public static func tidy(
+        _ topology: Topology, names: [MACAddress: String], saved: [MACAddress: CGPoint], aspect: CGFloat = LayoutMetrics.aspect
+    ) -> MapLayout {
+        let saved = saved.filter { topology.nodes[$0.key] != nil && $0.value.x.isFinite && $0.value.y.isFinite }
+        let plan = TidyPlan.best(topology, names: names, saved: saved, aspect: aspect)
         var board = Board(topology)
         for (mac, point) in saved { board.place(mac, at: point) }
-        for mac in placingOrder(Array(ideal.origins.keys), topology) where board.layout.placements[mac] == nil {
-            guard let origin = ideal.origins[mac] else { continue }
-            board.place(mac, nearest: origin)
+        // a hub that has to make way for something placed by hand takes its clients and downstream hubs along
+        var shifts: [MACAddress: CGSize] = [:]
+        for unit in plan.units {
+            let isFixed = unit.hub.map { saved[$0] != nil } ?? false
+            let shift = isFixed ? .zero : unit.hub.flatMap { topology.parents[$0] }.flatMap { shifts[$0] } ?? .zero
+            let group = unit.members.filter { saved[$0] == nil }.compactMap { mac in
+                plan.origins[mac].map { (mac: mac, origin: CGPoint(x: $0.x + shift.width, y: $0.y + shift.height)) }
+            }
+            let extra = board.place(group)
+            if let hub = unit.hub, !isFixed {
+                shifts[hub] = CGSize(width: shift.width + extra.width, height: shift.height + extra.height)
+            }
         }
         return board.layout
     }
 
-    /// Moves a node the user dragged. A hub takes along the clients the user has not placed by hand.
+    /// Moves a node the user dragged, and by the same distance the others selected with it. A hub takes along the
+    /// clients the user has not placed by hand.
     public static func move(
-        _ mac: MACAddress, to origin: CGPoint, in layout: MapLayout, topology: Topology, saved: [MACAddress: CGPoint]
+        _ mac: MACAddress, with others: Set<MACAddress> = [], to origin: CGPoint, in layout: MapLayout, topology: Topology,
+        saved: [MACAddress: CGPoint]
     ) -> MapLayout {
         guard let old = layout.placements[mac]?.origin else { return layout }
+        let chosen = others.union([mac])
+        let moving = chosen.union(topology.clients(ofAny: chosen).filter { saved[$0] == nil })
         var layout = layout
-        layout.placements[mac]?.origin = origin
-        for client in topology.clients(of: mac) where saved[client] == nil {
-            layout.placements[client]?.origin.x += origin.x - old.x
-            layout.placements[client]?.origin.y += origin.y - old.y
+        for item in moving {
+            layout.placements[item]?.origin.x += origin.x - old.x
+            layout.placements[item]?.origin.y += origin.y - old.y
         }
+        layout.placements[mac]?.origin = origin
         return layout
     }
 
@@ -120,40 +139,44 @@ private struct Board {
         frames.append(CGRect(origin: origin, size: LayoutMetrics.size(isHub: topology.isHub(mac))))
     }
 
-    /// The free spot closest to `target`, searching right and both ways vertically in block steps.
-    mutating func place(_ mac: MACAddress, nearest target: CGPoint) {
-        let size = LayoutMetrics.size(isHub: topology.isHub(mac))
+    /// Places nodes that belong together at the free spot closest to where they should be, searching right and both
+    /// ways vertically in block steps. Returns how far that is.
+    @discardableResult
+    mutating func place(_ group: [(mac: MACAddress, origin: CGPoint)]) -> CGSize {
+        let wanted = group.map { CGRect(origin: $0.origin, size: LayoutMetrics.size(isHub: topology.isHub($0.mac))) }
+        guard let top = wanted.map(\.minY).min() else { return .zero }
         let cell = LayoutMetrics.cell
         let limit = frames.count + 2
-        var best: (cost: CGFloat, origin: CGPoint)?
+        var best: (cost: CGFloat, offset: CGSize)?
         for column in 0...LayoutMetrics.mostColumns {
             for step in 0...(limit * 2) {
                 // 0, +1, -1, +2, -2 …
                 let row = step.isMultiple(of: 2) ? -(step / 2) : step / 2 + 1
-                let offset = CGPoint(x: CGFloat(column) * cell.width, y: CGFloat(row) * cell.height)
-                let cost = offset.x + abs(offset.y) * 1.5
+                let offset = CGSize(width: CGFloat(column) * cell.width, height: CGFloat(row) * cell.height)
+                let cost = offset.width + abs(offset.height) * 1.5
                 if let best, best.cost <= cost { continue }
-                let origin = CGPoint(x: target.x + offset.x, y: target.y + offset.y)
-                if isFree(CGRect(origin: origin, size: size)) { best = (cost, origin) }
+                if wanted.allSatisfy({ isFree($0.offsetBy(dx: offset.width, dy: offset.height)) }) { best = (cost, offset) }
             }
         }
-        let below = CGPoint(x: target.x, y: (frames.map(\.maxY).max() ?? 0) + cell.height)
-        place(mac, at: best?.origin ?? below)
+        let below = CGSize(width: 0, height: (frames.map(\.maxY).max() ?? 0) + cell.height - top)
+        let offset = best?.offset ?? below
+        for item in group { place(item.mac, at: CGPoint(x: item.origin.x + offset.width, y: item.origin.y + offset.height)) }
+        return offset
     }
 
     mutating func placeNearParent(_ mac: MACAddress) {
         if let parent = topology.parents[mac], let frame = layout.frame(of: parent, isHub: true) {
             let gap = LayoutMetrics.columnGap
-            let clientZone = CGFloat(LayoutMetrics.mostColumns) * LayoutMetrics.cell.width
-            let x = topology.isHub(mac) ? frame.maxX + clientZone + 2 * gap : frame.maxX + gap
-            place(mac, nearest: CGPoint(x: x, y: topology.isHub(mac) ? frame.minY : frame.midY - LayoutMetrics.client.height / 2))
+            let block = topology.clients(of: parent).compactMap { layout.frame(of: $0, isHub: false)?.maxX }.max() ?? frame.maxX
+            let x = topology.isHub(mac) ? max(frame.maxX, block) + 2 * gap : frame.maxX + gap
+            place([(mac, CGPoint(x: x, y: topology.isHub(mac) ? frame.minY : frame.minY + LayoutMetrics.inset))])
             return
         }
         // join the Unplaced group where it already is, or start it below everything else
         let group = topology.detached.compactMap { layout.placements[$0]?.origin }
         let start = group.min { ($0.y, $0.x) < ($1.y, $1.x) }
         let bottom = frames.map(\.maxY).max() ?? 0
-        place(mac, nearest: start ?? CGPoint(x: frames.map(\.minX).min() ?? 0, y: bottom + LayoutMetrics.unplacedGap))
+        place([(mac, start ?? CGPoint(x: frames.map(\.minX).min() ?? 0, y: bottom + LayoutMetrics.unplacedGap))])
     }
 
     private func isFree(_ frame: CGRect) -> Bool {
@@ -162,66 +185,137 @@ private struct Board {
     }
 }
 
-/// The ideal tree: hubs in columns by distance from the gateway, each with its clients in a block
-/// to its right and its downstream hubs below that block, so no link crosses a block.
+/// The ideal tree. Each hub has its clients in a block to its right, and its downstream hubs in a column to the
+/// right of that block, starting level with it. Every hub's subtree has a rectangle of its own, and the link to the
+/// downstream hubs runs through the empty strip above the block, so no link crosses another or passes through a node.
 private struct TidyPlan {
+    /// A hub with its clients: what has to stay together. Without a hub, one unplaced client.
+    struct Unit {
+        var hub: MACAddress?
+        var members: [MACAddress]
+    }
+
+    private struct Shape {
+        var clients: [MACAddress]
+        var columns: Int
+        var hubs: [MACAddress]
+        var size: CGSize
+        var childX: CGFloat
+    }
+
     let topology: Topology
     let names: [MACAddress: String]
+    /// Nodes placed by hand. A hub among them starts a tree of its own, where the user put it.
+    let saved: [MACAddress: CGPoint]
+    /// A block of clients has no more rows than this, unless the hubs beside it need the height anyway.
+    let mostRows: Int
+    /// The shape of the window: width over height.
+    let aspect: CGFloat
     private(set) var origins: [MACAddress: CGPoint] = [:]
-    private var columnX: [CGFloat] = []
+    private(set) var units: [Unit] = []
+    private var shapes: [MACAddress: Shape] = [:]
+    private var extent = CGSize.zero
 
-    init(_ topology: Topology, names: [MACAddress: String]) {
+    /// Tries blocks from flat to tall, and keeps the plan that can be shown largest in the window.
+    static func best(_ topology: Topology, names: [MACAddress: String], saved: [MACAddress: CGPoint], aspect: CGFloat) -> TidyPlan {
+        let most = topology.nodes.keys.map { topology.clients(of: $0).count }.max() ?? 0
+        let plans = (1...max(1, most)).map { TidyPlan(topology, names: names, saved: saved, mostRows: $0, aspect: aspect) }
+        // min(by:) keeps the first of equals, which is the flattest
+        return plans.min { $0.shrinkage < $1.shrinkage } ?? plans[0]
+    }
+
+    private var shrinkage: CGFloat { max(extent.width / aspect, extent.height) }
+
+    private init(_ topology: Topology, names: [MACAddress: String], saved: [MACAddress: CGPoint], mostRows: Int, aspect: CGFloat) {
         self.topology = topology
         self.names = names
+        self.saved = saved
+        self.mostRows = mostRows
+        self.aspect = aspect
+        run()
     }
 
-    mutating func run() {
-        let looseHubs = sorted(topology.detached.filter(topology.isHub))
-        let roots = (topology.root.map { [$0] } ?? []) + looseHubs
-        measureColumns(roots)
-        var y: CGFloat = 0
-        for hub in roots {
-            y += place(hub, depth: 0, top: y)
-            if hub == topology.root { y += LayoutMetrics.unplacedGap }
+    private mutating func run() {
+        for hub in sorted(saved.keys.filter(topology.isHub)) {
+            measure(hub)
+            place(hub, at: saved[hub] ?? .zero)
         }
-        for (index, client) in sorted(topology.detached.filter { !topology.isHub($0) }).enumerated() {
-            let column = index % LayoutMetrics.unplacedColumns
-            let row = index / LayoutMetrics.unplacedColumns
-            origins[client] = CGPoint(x: CGFloat(column) * LayoutMetrics.cell.width, y: y + CGFloat(row) * LayoutMetrics.cell.height)
+        // the other trees flow in rows below the gateway's, as wide as it is
+        var size = CGSize.zero
+        let base = topology.root.flatMap { saved[$0] } ?? .zero
+        if let root = topology.root {
+            measure(root)
+            size = shapes[root]?.size ?? .zero
+            if saved[root] == nil { place(root, at: base) }
         }
-    }
-
-    private mutating func measureColumns(_ roots: [MACAddress]) {
+        let loose = sorted(topology.detached.filter { saved[$0] == nil })
+        let widest = max(size.width, CGFloat(LayoutMetrics.unplacedColumns) * LayoutMetrics.cell.width)
+        var y = size.height > 0 ? size.height + LayoutMetrics.unplacedGap : 0
         var x: CGFloat = 0
-        var level = roots
-        while !level.isEmpty {
-            columnX.append(x)
-            let widest = level.map { topology.clients(of: $0).count }.max() ?? 0
-            let block = widest == 0 ? 0 : CGFloat(LayoutMetrics.columns(widest)) * LayoutMetrics.cell.width + LayoutMetrics.columnGap
-            x += LayoutMetrics.hub.width + block + LayoutMetrics.columnGap * 2
-            level = level.flatMap(topology.hubs(under:))
+        var rowHeight: CGFloat = 0
+        for (isHub, group) in [(true, loose.filter(topology.isHub)), (false, loose.filter { !topology.isHub($0) })] {
+            for mac in group {
+                if isHub { measure(mac) }
+                let own = shapes[mac]?.size ?? LayoutMetrics.cell
+                if x > 0, x + own.width > widest {
+                    y += rowHeight
+                    (x, rowHeight) = (0, 0)
+                }
+                let origin = CGPoint(x: base.x + x, y: base.y + y)
+                if isHub {
+                    place(mac, at: origin)
+                } else {
+                    origins[mac] = origin
+                    units.append(Unit(hub: nil, members: [mac]))
+                }
+                x += own.width + (isHub ? LayoutMetrics.columnGap * 2 : 0)
+                rowHeight = max(rowHeight, own.height)
+                size.width = max(size.width, x)
+            }
+            y += rowHeight
+            (x, rowHeight) = (0, 0)
         }
+        extent = CGSize(width: size.width, height: loose.isEmpty ? size.height : y)
     }
 
-    /// Places a hub and everything under it, and returns the height used.
-    private mutating func place(_ hub: MACAddress, depth: Int, top: CGFloat) -> CGFloat {
-        let x = columnX[depth]
-        origins[hub] = CGPoint(x: x, y: top)
-        let clients = sorted(topology.clients(of: hub))
-        let columns = LayoutMetrics.columns(clients.count)
-        let inset = (LayoutMetrics.hub.height - LayoutMetrics.client.height) / 2
-        for (index, client) in clients.enumerated() {
+    /// Works out the size of a hub's subtree, from the leaves up.
+    private mutating func measure(_ hub: MACAddress) {
+        guard shapes[hub] == nil else { return }
+        let hubs = sorted(topology.hubs(under: hub).filter { saved[$0] == nil })
+        for child in hubs { measure(child) }
+        let clients = sorted(topology.clients(of: hub).filter { saved[$0] == nil })
+        let below = hubs.compactMap { shapes[$0]?.size }
+        let hubsHeight = below.map(\.height).reduce(0, +)
+        let cell = LayoutMetrics.cell
+        let spare = Int(((hubsHeight - LayoutMetrics.rowGap - LayoutMetrics.inset) / cell.height).rounded(.down))
+        let rows = max(mostRows, spare)
+        let columns = (clients.count + rows - 1) / rows
+        let usedRows = columns == 0 ? 0 : (clients.count + columns - 1) / columns
+        let height = max(LayoutMetrics.hub.height, LayoutMetrics.inset + CGFloat(usedRows) * cell.height) + LayoutMetrics.rowGap
+        let width = LayoutMetrics.hub.width + (columns == 0 ? 0 : LayoutMetrics.columnGap + CGFloat(columns) * cell.width)
+        let childX = width + LayoutMetrics.columnGap * 2
+        shapes[hub] = Shape(
+            clients: clients, columns: columns, hubs: hubs,
+            size: CGSize(width: below.map { childX + $0.width }.max() ?? width, height: max(height, hubsHeight)), childX: childX
+        )
+    }
+
+    private mutating func place(_ hub: MACAddress, at origin: CGPoint) {
+        guard let shape = shapes[hub] else { return }
+        origins[hub] = origin
+        units.append(Unit(hub: hub, members: [hub] + shape.clients))
+        for (index, client) in shape.clients.enumerated() {
             origins[client] = CGPoint(
-                x: x + LayoutMetrics.hub.width + LayoutMetrics.columnGap + CGFloat(index % columns) * LayoutMetrics.cell.width,
-                y: top + inset + CGFloat(index / columns) * LayoutMetrics.cell.height
+                x: origin.x + LayoutMetrics.hub.width + LayoutMetrics.columnGap
+                    + CGFloat(index % shape.columns) * LayoutMetrics.cell.width,
+                y: origin.y + LayoutMetrics.inset + CGFloat(index / shape.columns) * LayoutMetrics.cell.height
             )
         }
-        let rows = (clients.count + columns - 1) / columns
-        let ownHeight = max(LayoutMetrics.hub.height, inset + CGFloat(rows) * LayoutMetrics.cell.height) + LayoutMetrics.rowGap
-        // with no clients in the way, the first downstream hub sits level with this one
-        var used = clients.isEmpty ? 0 : ownHeight
-        for child in sorted(topology.hubs(under: hub)) { used += place(child, depth: depth + 1, top: top + used) }
-        return max(used, ownHeight)
+        var y = origin.y
+        for child in shape.hubs {
+            place(child, at: CGPoint(x: origin.x + shape.childX, y: y))
+            y += shapes[child]?.size.height ?? 0
+        }
     }
 
     private func sorted(_ macs: [MACAddress]) -> [MACAddress] {

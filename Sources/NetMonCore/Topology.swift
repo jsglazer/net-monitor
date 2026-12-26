@@ -73,6 +73,14 @@ public struct Topology: Equatable, Sendable {
 
     public func hubs(under hub: MACAddress) -> [MACAddress] { (children[hub] ?? []).filter(isHub) }
 
+    /// The chosen hubs and every hub downstream of them.
+    public func withDownstreamHubs(_ hubs: Set<MACAddress>) -> Set<MACAddress> {
+        var found = hubs
+        var next = Array(hubs)
+        while let hub = next.popLast() { next += self.hubs(under: hub).filter { found.insert($0).inserted } }
+        return found
+    }
+
     public func path(to mac: MACAddress) -> Path? {
         guard nodes[mac] != nil else { return nil }
         var path = [mac]

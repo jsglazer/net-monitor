@@ -2,7 +2,7 @@ import DevStyleKit
 import NetMonCore
 import SwiftUI
 
-// Every colour, font and size here comes from the active DevStyle profile.
+// Every colour, font and size here comes from the active DevStyle profile, except the filter's cyan.
 
 extension DSTheme {
     func color(_ health: Health) -> Color {
@@ -12,6 +12,11 @@ extension DSTheme {
         case .disagree: color("warning")
         case .away, .unknown: color("muted")
         }
+    }
+
+    /// Marks what a filter found. DevStyle has no cyan, so this is a fixed one that shows on either background.
+    var filterHighlight: Color {
+        appearance == .dark ? Color(.sRGB, red: 0.13, green: 0.83, blue: 0.93) : Color(.sRGB, red: 0.03, green: 0.57, blue: 0.7)
     }
 
     /// The monospaced font at a share of its profile size.

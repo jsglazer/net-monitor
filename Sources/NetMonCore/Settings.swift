@@ -52,6 +52,21 @@ public enum Pane: String, Codable, CaseIterable, Sendable {
     }
 }
 
+/// What choosing a switch or access point shows.
+public enum HubReach: String, Codable, CaseIterable, Sendable {
+    /// Only what is attached to it.
+    case direct
+    /// Also everything attached to the infrastructure below it.
+    case downstream
+
+    public var title: String {
+        switch self {
+        case .direct: "Directly Connected"
+        case .downstream: "Everything Below"
+        }
+    }
+}
+
 /// Everything the user can set, except the API key (Keychain) and the style (DevStyle).
 public struct AppSettings: Codable, Equatable, Sendable {
     public static let offlineDayRange = 1...3650
@@ -62,13 +77,14 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var offlineDays = 30
     public var hidesOffline = false
     public var hiddenPanes: Set<Pane> = []
+    public var hubReach = HubReach.direct
     public var devices: [MACAddress: DeviceOverride] = [:]
     public var filters: [SavedFilter] = []
 
     public init() {}
 
     private enum CodingKeys: String, CodingKey {
-        case gateway, approvedCertificate, offlineDays, hidesOffline, hiddenPanes, devices, filters
+        case gateway, approvedCertificate, offlineDays, hidesOffline, hiddenPanes, hubReach, devices, filters
     }
 
     /// A key that is missing or unreadable keeps its default, so one bad entry never loses the rest.
@@ -80,6 +96,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         offlineDays = min(max(days, Self.offlineDayRange.lowerBound), Self.offlineDayRange.upperBound)
         hidesOffline = (try? values.decodeIfPresent(Bool.self, forKey: .hidesOffline)) ?? false
         hiddenPanes = Set(((try? values.decodeIfPresent([Lossy<Pane>].self, forKey: .hiddenPanes)) ?? []).compactMap(\.value))
+        hubReach = (try? values.decodeIfPresent(HubReach.self, forKey: .hubReach)) ?? .direct
         filters = ((try? values.decodeIfPresent([Lossy<SavedFilter>].self, forKey: .filters)) ?? []).compactMap(\.value)
         for (key, entry) in (try? values.decodeIfPresent([String: Lossy<DeviceOverride>].self, forKey: .devices)) ?? [:] {
             if let mac = MACAddress(key), let value = entry.value { devices[mac] = value }

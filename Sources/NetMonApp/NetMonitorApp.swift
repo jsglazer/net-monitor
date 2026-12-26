@@ -1,5 +1,6 @@
 import AppKit
 import DevStyleKit
+import NetMonCore
 import SwiftUI
 
 /// net-monitor: a read-only monitor for a UniFi home network.
@@ -60,6 +61,9 @@ struct MonitorCommands: Commands {
             Button("Zoom Out") { model.zoom(by: 0.8) }.keyboardShortcut("-")
             Button("Fit Map") { model.fit() }.keyboardShortcut("0")
             Button("Tidy Map") { model.tidy() }.keyboardShortcut("t", modifiers: [.command, .shift])
+            Picker("Switch or AP Shows", selection: Binding(get: { model.hubReach }, set: { model.hubReach = $0 })) {
+                ForEach(HubReach.allCases, id: \.self) { Text($0.title).tag($0) }
+            }
             Toggle("Hide Offline", isOn: Binding(get: { model.hidesOffline }, set: { model.hidesOffline = $0 }))
                 .keyboardShortcut("h", modifiers: [.command, .shift])
             Divider()

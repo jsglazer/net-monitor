@@ -86,3 +86,46 @@ func overlaps(_ layout: MapLayout, _ topology: Topology) -> Int {
         total + frames[(index + 1)...].count { $0.intersects(frames[index]) }
     }
 }
+
+func bounds(_ layout: MapLayout, _ topology: Topology) -> CGRect {
+    topology.nodes.keys.compactMap { layout.frame(of: $0, isHub: topology.isHub($0)) }.reduce(.null) { $0.union($1) }
+}
+
+/// Every place where a link passes through a node or crosses the links of another parent.
+func tangles(_ layout: MapLayout, _ topology: Topology, skipping: Set<MACAddress> = []) -> [String] {
+    struct Piece {
+        var child: MACAddress
+        var parent: MACAddress
+        var box: CGRect
+    }
+    var pieces: [Piece] = []
+    for (child, parent) in topology.parents where !skipping.contains(child) {
+        guard let from = layout.frame(of: parent, isHub: true),
+              let to = layout.frame(of: child, isHub: topology.isHub(child)) else { continue }
+        let points = topology.isHub(child)
+            ? LinkRoute.toHub(from: from, to: to, passesClients: !topology.clients(of: parent).isEmpty)
+            : LinkRoute.toClient(from: from, to: to)
+        for (start, end) in zip(points, points.dropFirst()) {
+            pieces.append(Piece(child: child, parent: parent, box: CGRect(
+                x: min(start.x, end.x), y: min(start.y, end.y), width: abs(end.x - start.x), height: abs(end.y - start.y)
+            )))
+        }
+    }
+    func meet(_ left: CGRect, _ right: CGRect) -> Bool {
+        left.minX <= right.maxX && right.minX <= left.maxX && left.minY <= right.maxY && right.minY <= left.maxY
+    }
+    var found: [String] = []
+    for (index, piece) in pieces.enumerated() {
+        for mac in topology.nodes.keys where mac != piece.child && mac != piece.parent {
+            guard let frame = layout.frame(of: mac, isHub: topology.isHub(mac)) else { continue }
+            if meet(piece.box, frame) { found.append("\(piece.parent) to \(piece.child) passes through \(mac)") }
+        }
+        for other in pieces[(index + 1)...] where other.parent != piece.parent && meet(piece.box, other.box) {
+            // a link into a hub and the links out of it meet at the hub itself
+            if other.parent != piece.child, piece.parent != other.child {
+                found.append("\(piece.parent) to \(piece.child) crosses \(other.parent) to \(other.child)")
+            }
+        }
+    }
+    return found
+}

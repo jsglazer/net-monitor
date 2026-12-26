@@ -12,6 +12,13 @@ struct MapView: View {
         let painter = MapPainter(scene: scene, camera: model.camera, theme: theme)
         ZStack {
             Canvas { context, size in painter.draw(in: context, size: size) }
+            if let box = model.box {
+                Rectangle()
+                    .fill(theme.color("accent").opacity(0.12))
+                    .overlay { Rectangle().stroke(theme.color("accent"), lineWidth: 1) }
+                    .frame(width: box.width, height: box.height)
+                    .position(x: box.midX, y: box.midY)
+            }
             MapInput(model: model)
         }
         .background(theme.color("bg"))
@@ -67,8 +74,13 @@ private struct MapPainter {
         let style = StrokeStyle(lineWidth: node.health == .down ? 2.5 : 1.5, dash: node.isStale ? [4, 3] : [])
         // the status colour stays readable on a dimmed node
         context.stroke(box, with: .color(status.opacity(node.isDimmed ? 0.55 : 1)), style: style)
+        if node.isMatch {
+            let halo = Path(roundedRect: frame.insetBy(dx: -2.5, dy: -2.5), cornerRadius: radius + 2)
+            context.fill(box, with: .color(theme.filterHighlight.opacity(0.16)))
+            context.stroke(halo, with: .color(theme.filterHighlight), lineWidth: 2.5)
+        }
         if node.isSelected {
-            let ring = Path(roundedRect: frame.insetBy(dx: -4, dy: -4), cornerRadius: radius + 3)
+            let ring = Path(roundedRect: frame.insetBy(dx: node.isMatch ? -6 : -4, dy: node.isMatch ? -6 : -4), cornerRadius: radius + 3)
             context.stroke(ring, with: .color(theme.color("accent")), lineWidth: 2)
         }
         guard detail != .status else { return }

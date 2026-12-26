@@ -8,12 +8,13 @@ It answers three questions quickly: which clients are on a given switch or acces
 
 ## Features
 
-- **A map that stays put.** The network is drawn from left to right, with each switch's or access point's clients beside it. Zoom in to go from status colours to names, then to addresses and bandwidth. Drag anything where you want it. Nothing rearranges itself; Tidy does, and it leaves the nodes you placed by hand alone. Infrastructure you have removed from UniFi stays until you choose Forget in the Info pane.
+- **A map that stays put.** The network is drawn from left to right, with each switch's or access point's clients beside it. Zoom in to go from status colours to names, then to addresses and bandwidth. Drag anything where you want it, or drag a box around several devices and move them together. Nothing rearranges itself; Tidy does. It fits the map to the window's shape without crossing links, and leaves the nodes you placed by hand alone; Tidy All moves those too. Infrastructure you have removed from UniFi stays until you choose Forget in the Info pane.
 - **Status you can trust.** UniFi's status is checked against the app's own ping. Green is up, red is an always-on device that is down, grey is any other device that is away, and amber means UniFi and ping disagree. If the gateway can't be reached, you see the last known state with its age, not a wall of red.
-- **Filters that dim instead of hiding.** Matches and their path to the gateway stay bright. Save the filters you use often.
+- **One switch at a time.** Choose a switch or access point to dim everything else, and set whether it shows only what is directly connected or everything below it.
+- **Filters that dim instead of hiding.** Matches are marked in cyan, and they and their path to the gateway stay bright. Save the filters you use often.
 - **Bandwidth** per device, always from the device's own side: ↓ is what it downloads. A switch port's rate is used only when a client has no rate of its own and is alone on the port, and it is marked `port`.
 - **An event log** of devices going down, coming back, joining, leaving, appearing for the first time or changing address. It keeps the last 5,000.
-- **Four panes** (Infrastructure, Clients, Info, Event Log), each of which can be hidden.
+- **Four panes** (Infrastructure, Clients, Info, Event Log), each of which can be hidden from the bar at the top of the window. The bar also has zoom, Tidy, Hide Offline and the style.
 - **Your colours and fonts**, through a [DevStyle](https://github.com/jsglazer/devstyle) profile.
 
 ## Setting it up
@@ -49,7 +50,7 @@ For a client, the time is how long it has been connected. For switches, access p
 | `h` | hide or show everything offline |
 | Escape | clear the filter, then the selection |
 
-On the map, scroll with a trackpad to pan and pinch to zoom. A mouse wheel, or ⌘ with scrolling, also zooms. ⌘-click several switches to list their clients together. Hiding offline devices also hides red ones, unless something online is attached to them.
+On the map, scroll with a trackpad to pan and pinch to zoom. A mouse wheel, or ⌘ with scrolling, also zooms. With a mouse, pan by dragging with ⌥ or the middle button. Drag across empty space to select devices with a box, and ⇧-click or ⇧-drag to add to the selection. ⌘-click several switches to list their clients together. Hiding offline devices also hides red ones, unless something online is attached to them.
 
 ## Privacy and safety
 

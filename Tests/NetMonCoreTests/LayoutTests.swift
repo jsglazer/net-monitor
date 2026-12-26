@@ -80,6 +80,70 @@ struct LayoutTests {
         #expect(overlaps(tidied, topology) == 0)
     }
 
+    @Test("After Tidy no link crosses a node or another hub's links", arguments: [1.0, 1.6, 2.4])
+    func tidyLinks(aspect: Double) {
+        let layout = LayoutEngine.tidy(topology, names: [:], saved: [:], aspect: aspect)
+        #expect(tangles(layout, topology).isEmpty)
+        #expect(overlaps(layout, topology) == 0)
+    }
+
+    @Test("Tidy fills the window's shape instead of stacking everything")
+    func tidyShape() {
+        func shape(_ aspect: CGFloat) -> CGFloat {
+            let layout = LayoutEngine.tidy(topology, names: [:], saved: [:], aspect: aspect)
+            let bounds = bounds(layout, topology)
+            return bounds.width / bounds.height
+        }
+        #expect((1.2...2.2).contains(shape(1.6)))
+        #expect(shape(2.4) >= shape(1))
+    }
+
+    @Test("Tidy keeps the clients and downstream hubs of a hub placed by hand beside it")
+    func tidyAroundPlaced() throws {
+        let spot = CGPoint(x: 5000, y: 3000)
+        let layout = LayoutEngine.tidy(topology, names: [:], saved: [hub(1): spot])
+        let near = Set(topology.clients(of: hub(1)) + topology.hubs(under: hub(1)))
+        #expect(!near.isEmpty)
+        for mac in near {
+            let origin = try #require(layout.placements[mac]).origin
+            #expect(origin.x > spot.x)
+            #expect(origin.y >= spot.y)
+        }
+        #expect(tangles(layout, topology, skipping: [hub(1)]).isEmpty)
+        #expect(overlaps(layout, topology) == 0)
+    }
+
+    @Test("Tidy can also move what was placed by hand, and then forgets where that was")
+    func tidyEverything() {
+        var model = Synthetic.model()
+        model.tidy()
+        let clean = model.layout
+        model.move(hub(3), to: CGPoint(x: -900, y: 40))
+        model.tidy()
+        #expect(model.layout.placements[hub(3)]?.origin == CGPoint(x: -900, y: 40))
+        model.tidy(movesPlaced: true)
+        #expect(model.layout == clean)
+        #expect(model.settings.savedPositions.isEmpty)
+    }
+
+    @Test("Devices selected together move together, each only once, and all stay placed")
+    func groupMove() throws {
+        var model = Synthetic.model()
+        let before = model.layout
+        let inside = try #require(model.topology.clients(of: hub(3)).first)
+        let group: Set = [hub(3), inside, client(0), hub(20)]
+        let origin = try #require(before.placements[hub(3)]).origin
+        // two steps, as in a drag
+        model.move(hub(3), with: group, to: CGPoint(x: origin.x + 10, y: origin.y + 5))
+        model.move(hub(3), with: group, to: CGPoint(x: origin.x + 100, y: origin.y - 30))
+        let moved = group.union(model.topology.clients(ofAny: [hub(3), hub(20)]))
+        for (mac, placement) in before.placements {
+            let shift = moved.contains(mac) ? CGPoint(x: 100, y: -30) : .zero
+            #expect(model.layout.placements[mac]?.origin == CGPoint(x: placement.origin.x + shift.x, y: placement.origin.y + shift.y))
+        }
+        #expect(Set(model.settings.savedPositions.keys) == group)
+    }
+
     @Test("Dragging a hub takes its clients along, except those placed by hand")
     func dragging() throws {
         let clients = topology.clients(of: hub(3))
@@ -140,6 +204,55 @@ struct DashboardTests {
         #expect(Set(chosen.clients.map(\.mac)) == Synthetic.clients(on: 2, 3))
         #expect(chosen.clientsTitle == "SW02, SW03")
         #expect(dashboard(Synthetic.model()).clients.count == 73)
+    }
+
+    @Test("Choosing a hub shows what is attached to it, or everything below it")
+    func reach() {
+        var model = Synthetic.model()
+        var state = ViewState()
+        state.chosenHubs = [hub(1)]
+        state.dimsOthers = true
+        func lit() -> Set<MACAddress> { Set(Dashboard(model, state, at: start).scene.nodes.filter { !$0.isDimmed }.map(\.mac)) }
+
+        let direct = Dashboard(model, state, at: start)
+        #expect(Set(direct.clients.map(\.mac)) == Synthetic.clients(on: 1))
+        #expect(lit() == Set(model.topology.children[hub(1)] ?? []).union([hub(1)]))
+        // the link up to the dimmed gateway is dimmed too
+        #expect(direct.scene.links.first { $0.child == hub(1) }?.isDimmed == true)
+
+        model.update({ var settings = AppSettings(); settings.hubReach = .downstream; return settings }(), at: start)
+        let below = model.topology.nodes.keys.filter { model.topology.path(to: $0)?.nodes.contains(hub(1)) == true }
+        #expect(lit() == Set(below))
+        #expect(lit().count > direct.scene.nodes.count { !$0.isDimmed })
+        let deep = Dashboard(model, state, at: start)
+        #expect(Set(deep.clients.map(\.mac)) == Set(below.filter { !model.topology.isHub($0) }))
+        #expect(deep.clientsTitle == "SW01 and below")
+
+        // a filter wins, and a client's parent lists its clients without dimming the map
+        state.filterText = "on SW02"
+        #expect(lit() == Synthetic.clients(on: 2).union([hub(0), hub(2)]))
+        state.filterText = ""
+        state.dimsOthers = false
+        #expect(lit().count == 97)
+    }
+
+    @Test("Only what the filter found is highlighted, not the way to it")
+    func matchesHighlighted() {
+        let filtered = dashboard(Synthetic.model(), "on SW02")
+        #expect(Set(filtered.scene.nodes.filter(\.isMatch).map(\.mac)) == Synthetic.clients(on: 2))
+        #expect(dashboard(Synthetic.model()).scene.nodes.filter(\.isMatch).isEmpty)
+    }
+
+    @Test("A box selects what it touches")
+    func box() throws {
+        let scene = dashboard(Synthetic.model()).scene
+        #expect(scene.nodes(in: scene.bounds).count == 97)
+        let frame = try #require(scene.nodes.first { $0.mac == client(3) }).frame
+        #expect(scene.nodes(in: CGRect(x: frame.minX - 2, y: frame.minY + 5, width: 6, height: 6)) == [client(3)])
+        var state = ViewState()
+        state.group = [client(3), hub(2)]
+        let marked = Dashboard(Synthetic.model(), state, at: start).scene.nodes.filter(\.isSelected).map(\.mac)
+        #expect(Set(marked) == state.group)
     }
 
     @Test("Hide offline hides away and down devices, keeps their place, and keeps a parent that is needed")
@@ -226,6 +339,7 @@ struct DashboardTests {
         var settings = AppSettings()
         settings.gateway = "192.0.2.1"
         settings.hiddenPanes = [.events]
+        settings.hubReach = .downstream
         settings[device: hub(1)].name = "Rack"
         settings.save(SavedFilter(name: "a", text: "on SW01"))
         settings.save(SavedFilter(name: "a", text: "on SW02"))

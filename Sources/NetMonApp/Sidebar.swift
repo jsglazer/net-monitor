@@ -46,6 +46,9 @@ struct DeviceList: View {
                     LazyVStack(spacing: 0) {
                         ForEach(devices) { device in
                             DeviceRow(device: device, isSelected: isSelected(device))
+                                .overlay(alignment: .leading) {
+                                    if model.dashboard.filter.isActive { theme.filterHighlight.frame(width: 3) }
+                                }
                                 .onTapGesture { choose(device) }
                                 .accessibilityAction { choose(device) }
                         }
@@ -61,11 +64,18 @@ struct DeviceList: View {
 
     private func choose(_ device: DeviceView) {
         model.focus = area
-        if NSEvent.modifierFlags.contains(.command) { model.toggleChosen(device.mac) } else { model.select(device.mac) }
+        let keys = NSEvent.modifierFlags
+        if keys.contains(.shift) {
+            model.toggleSelected(device.mac)
+        } else if keys.contains(.command) {
+            model.toggleChosen(device.mac)
+        } else {
+            model.select(device.mac)
+        }
     }
 
     private func isSelected(_ device: DeviceView) -> Bool {
-        device.mac == model.state.selection || (area == .infrastructure && model.state.chosenHubs.contains(device.mac))
+        model.allSelected.contains(device.mac) || (area == .infrastructure && model.state.chosenHubs.contains(device.mac))
     }
 }
 
@@ -111,6 +121,16 @@ struct InfoPane: View {
                     VStack(alignment: .leading, spacing: 5) {
                         ForEach(model.dashboard.info) { row($0) }
                         controls(device).padding(.top, 6)
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else if !model.state.group.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("\(model.state.group.count) devices selected. Drag one of them on the map to move them all.")
+                            .foregroundStyle(theme.color("muted"))
+                        if model.state.group.contains(where: { model.monitor.settings[device: $0].position != nil }) {
+                            Button("Let Tidy Move Them") { model.releaseGroup() }
+                        }
                     }
                     .padding(10)
                     .frame(maxWidth: .infinity, alignment: .leading)

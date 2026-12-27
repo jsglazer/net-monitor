@@ -6,7 +6,7 @@ import Observation
 
 /// What the keyboard acts on.
 enum FocusArea: CaseIterable {
-    case infrastructure, clients, map
+    case networks, infrastructure, clients, map
 }
 
 /// The interface's state. It turns the monitor's model into a `Dashboard` and passes on what the user does.
@@ -174,9 +174,22 @@ final class AppModel {
 
     func focusFilter() { filterFocusRequests += 1 }
 
-    /// Escape: first the filter, then the selection.
+    func choose(_ network: NetworkChoice) {
+        state.network = network
+        // hubs the user didn't choose themselves would leave out most of the network
+        if !state.dimsOthers { state.chosenHubs = [] }
+        refresh()
+    }
+
+    /// Escape: first the filter, then the selection, then the network.
     func clear() {
-        if filterText.isEmpty { select(nil) } else { filterText = "" }
+        if !filterText.isEmpty {
+            filterText = ""
+        } else if allSelected.isEmpty, state.chosenHubs.isEmpty {
+            choose(.all)
+        } else {
+            select(nil)
+        }
     }
 
     func moveSelection(_ direction: MapScene.Direction) {
@@ -186,6 +199,7 @@ final class AppModel {
                 select(next, from: .map)
                 reveal(next)
             }
+        case .networks: stepNetwork(direction)
         case .infrastructure: step(dashboard.infrastructure, direction)
         case .clients: step(dashboard.clients, direction)
         }
@@ -197,9 +211,16 @@ final class AppModel {
         select(list[min(max(index + (direction == .down ? 1 : -1), 0), list.count - 1)].mac)
     }
 
+    private func stepNetwork(_ direction: MapScene.Direction) {
+        let choices = dashboard.networks.map(\.choice)
+        guard direction == .up || direction == .down, let index = choices.firstIndex(of: dashboard.network) else { return }
+        choose(choices[min(max(index + (direction == .down ? 1 : -1), 0), choices.count - 1)])
+    }
+
     func moveFocus(by offset: Int) {
         let areas = FocusArea.allCases.filter { area in
             switch area {
+            case .networks: shows(.networks)
             case .infrastructure: shows(.infrastructure)
             case .clients: shows(.clients)
             case .map: true

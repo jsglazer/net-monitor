@@ -227,6 +227,7 @@ public struct NetworkModel: Sendable {
             guard var device = known[row.mac], device.role.isHub else { continue }
             device.role = .infer(legacyType: row.type, features: [], model: nil, current: device.role)
             device.name = device.name ?? row.name
+            device.network = row.network ?? device.network
             if let parent = row.uplink?.mac, parent != row.mac {
                 let link = Uplink(parent: parent, port: row.uplink?.remotePort, isWireless: row.uplink?.isWireless ?? false)
                 // for an offline device UniFi gives the last link, which is as old as the device's last sighting
@@ -250,6 +251,7 @@ public struct NetworkModel: Sendable {
             guard var device = known[row.mac], !device.role.isHub, live[row.mac]?.unifi?.value == .online else { continue }
             device.hostname = row.hostname ?? device.hostname
             device.name = device.name ?? row.name
+            device.network = row.network ?? device.network
             if let parent = row.parent {
                 device.uplink = Sourced(Uplink(parent: parent, port: row.port, isWireless: row.isWired == false), .legacy, at: now)
             }
@@ -276,6 +278,7 @@ public struct NetworkModel: Sendable {
             device.name = row.name ?? device.name
             if !isOnline {
                 device.ip = device.ip ?? row.ip
+                device.network = row.network ?? device.network
                 device.lastSeen = [device.lastSeen, row.lastSeen].compactMap(\.self).max()
                 if let parent = row.parent, device.uplink == nil {
                     let isWireless = row.isWired == false

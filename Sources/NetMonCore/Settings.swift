@@ -40,10 +40,11 @@ public struct SavedFilter: Codable, Equatable, Sendable, Identifiable {
 }
 
 public enum Pane: String, Codable, CaseIterable, Sendable {
-    case infrastructure, clients, info, events
+    case networks, infrastructure, clients, info, events
 
     public var title: String {
         switch self {
+        case .networks: "Networks"
         case .infrastructure: "Infrastructure"
         case .clients: "Clients"
         case .info: "Info"

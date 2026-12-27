@@ -117,6 +117,7 @@ public extension NetworkModel {
         let live = live[mac] ?? Live()
         var rows = [InfoRow("IP", view.ip ?? "unknown"), InfoRow("MAC", mac.description)]
         rows.append(InfoRow("Type", [device.role.title, device.model].compactMap(\.self).joined(separator: ", ")))
+        if device.role != .gateway, let network = device.network { rows.append(InfoRow("Network", network)) }
         if let hostname = device.hostname, hostname != view.name { rows.append(InfoRow("Hostname", hostname)) }
         if let link = device.uplink, link.value.parent != mac {
             let port = link.value.port.map { ", port \($0)" } ?? ""

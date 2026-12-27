@@ -8,6 +8,11 @@ struct Sidebar: View {
 
     var body: some View {
         VSplitView {
+            if model.shows(.networks) {
+                // tall enough for the header and up to seven networks; more scroll
+                let height = 28 + 22 * CGFloat(min(model.dashboard.networks.count, 7))
+                NetworkList(model: model).frame(minHeight: height, idealHeight: height, maxHeight: 260)
+            }
             if model.shows(.infrastructure) {
                 DeviceList(
                     model: model,
@@ -23,10 +28,51 @@ struct Sidebar: View {
                     area: .clients
                 )
             }
-            if model.shows(.info) { InfoPane(model: model).frame(minHeight: 250, idealHeight: 300) }
+            if model.shows(.info) { InfoPane(model: model).frame(minHeight: 150, idealHeight: 300) }
             if model.shows(.events) { EventPane(model: model).frame(minHeight: 80, maxHeight: 220) }
         }
         .background(theme.color("bg"))
+    }
+}
+
+/// All, then each network. Choosing one filters the lists and the map.
+struct NetworkList: View {
+    @Environment(\.dsTheme) private var theme
+    let model: AppModel
+
+    var body: some View {
+        VStack(spacing: 0) {
+            PaneHeader(title: Pane.networks.title, detail: model.dashboard.network.title, isFocused: model.focus == .networks)
+            ScrollView {
+                VStack(spacing: 0) { ForEach(model.dashboard.networks) { row($0) } }
+            }
+        }
+    }
+
+    private func row(_ entry: NetworkEntry) -> some View {
+        let isChosen = entry.choice == model.dashboard.network
+        return HStack(spacing: theme.space) {
+            Text(entry.choice.title).foregroundStyle(theme.color("fg")).truncationMode(.middle)
+            Spacer(minLength: 4)
+            Text("\(entry.count)").foregroundStyle(theme.color("muted"))
+        }
+        .font(theme.mono())
+        .lineLimit(1)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 3)
+        .background(isChosen ? theme.color("accent-soft") : .clear)
+        .overlay(alignment: .leading) { if isChosen, entry.choice != .all { theme.filterHighlight.frame(width: 3) } }
+        .contentShape(Rectangle())
+        .onTapGesture { choose(entry.choice) }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(entry.choice.title), \(entry.count) devices")
+        .accessibilityAddTraits(isChosen ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAction { choose(entry.choice) }
+    }
+
+    private func choose(_ choice: NetworkChoice) {
+        model.focus = .networks
+        model.choose(choice)
     }
 }
 
@@ -47,7 +93,7 @@ struct DeviceList: View {
                         ForEach(devices) { device in
                             DeviceRow(device: device, isSelected: isSelected(device))
                                 .overlay(alignment: .leading) {
-                                    if model.dashboard.filter.isActive { theme.filterHighlight.frame(width: 3) }
+                                    if model.dashboard.filter.matches.contains(device.mac) { theme.filterHighlight.frame(width: 3) }
                                 }
                                 .onTapGesture { choose(device) }
                                 .accessibilityAction { choose(device) }

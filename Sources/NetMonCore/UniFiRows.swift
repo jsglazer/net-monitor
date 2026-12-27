@@ -73,6 +73,8 @@ public struct LegacyDeviceRow: Equatable, Sendable {
     public var uptime: Double?
     public var uplink: LegacyUplink?
     public var ports: [LegacyPort]
+    /// The name of the network it is on, such as `IoT`.
+    public var network: String?
 }
 
 public struct LegacyClientRow: Equatable, Sendable {
@@ -86,6 +88,7 @@ public struct LegacyClientRow: Equatable, Sendable {
     public var connectedFor: Double?
     /// From the client's side. Absent for many wired clients.
     public var rates: Rates?
+    public var network: String?
 }
 
 public struct RememberedClientRow: Equatable, Sendable {
@@ -97,6 +100,7 @@ public struct RememberedClientRow: Equatable, Sendable {
     public var lastSeen: Date?
     public var parent: MACAddress?
     public var port: Int?
+    public var network: String?
 }
 
 public enum UniFiDecoder {
@@ -153,6 +157,9 @@ private enum Field: String, CodingKey {
     case fixedIP = "fixed_ip"
     case lastUplinkMAC = "last_uplink_mac"
     case lastUplinkRemotePort = "last_uplink_remote_port"
+    case network
+    case connectionNetwork = "connection_network_name"
+    case lastConnectionNetwork = "last_connection_network_name"
 }
 
 private typealias Fields = KeyedDecodingContainer<Field>
@@ -262,6 +269,7 @@ extension LegacyDeviceRow: Decodable {
             uplink = last
         }
         ports = ((try? fields.decodeIfPresent([Lossy<LegacyPort>].self, forKey: .portTable)) ?? []).compactMap(\.value)
+        network = fields.text(.connectionNetwork) ?? fields.text(.lastConnectionNetwork)
     }
 }
 
@@ -278,6 +286,7 @@ extension LegacyClientRow: Decodable {
         connectedFor = fields.number(.uptime)
         // the switch or AP's tx is the client's download (checked against a known transfer, D10)
         rates = onSwitch ? fields.rates(down: .wiredTxRate, up: .wiredRxRate) : fields.rates(down: .txRate, up: .rxRate)
+        network = fields.text(.network) ?? fields.text(.lastConnectionNetwork)
     }
 }
 
@@ -292,5 +301,6 @@ extension RememberedClientRow: Decodable {
         lastSeen = fields.number(.lastSeen).flatMap { $0 > 0 ? Date(timeIntervalSince1970: $0) : nil }
         parent = fields.mac(.lastUplinkMAC)
         port = fields.integer(.lastUplinkRemotePort)
+        network = fields.text(.lastConnectionNetwork)
     }
 }

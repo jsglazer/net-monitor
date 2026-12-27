@@ -69,7 +69,7 @@ struct FilterBar: View {
                     name = model.filterText
                     isNaming = true
                 }
-                .disabled(!model.dashboard.filter.isActive)
+                .disabled(!model.dashboard.hasTypedFilter)
             }
             .fixedSize()
         }

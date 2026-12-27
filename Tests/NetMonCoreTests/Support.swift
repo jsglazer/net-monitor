@@ -36,14 +36,14 @@ func clientRow(_ number: Int, on parent: Int = 1, ip: String? = nil, connected: 
 func legacyHub(_ number: Int, parent: Int?, ports: [LegacyPort] = []) -> LegacyDeviceRow {
     LegacyDeviceRow(
         mac: hub(number), type: number == 0 ? "udm" : "usw", name: nil, model: nil, uptime: 90000,
-        uplink: LegacyUplink(mac: parent.map(hub), remotePort: number, isWireless: false, rates: nil), ports: ports
+        uplink: LegacyUplink(mac: parent.map(hub), remotePort: number, isWireless: false, rates: nil), ports: ports, network: "LAN"
     )
 }
 
-func legacyClient(_ number: Int, port: Int, rates: Rates? = nil) -> LegacyClientRow {
+func legacyClient(_ number: Int, port: Int, rates: Rates? = nil, network: String? = nil) -> LegacyClientRow {
     LegacyClientRow(
         mac: client(number), name: nil, hostname: "client-\(number).local", isWired: true, parent: hub(1),
-        port: port, connectedFor: 3600, rates: rates
+        port: port, connectedFor: 3600, rates: rates, network: network
     )
 }
 

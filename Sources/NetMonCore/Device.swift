@@ -91,6 +91,8 @@ public struct KnownDevice: Codable, Equatable, Sendable {
     public var ip: String?
     /// The last known link, kept with its age when the legacy API stops answering (D4).
     public var uplink: Sourced<Uplink>?
+    /// The name of the network it is on, or was last on.
+    public var network: String?
     public var lastSeen: Date?
     /// Set when the device is first seen (D6); the user's own choice is in `DeviceOverride`.
     public var isAlwaysOnByDefault: Bool

@@ -160,7 +160,7 @@ public extension Filter {
         }
         let known = Set(subjects.map(\.mac))
         matches.formIntersection(known)
-        let lit = matches.reduce(into: matches) { $0.formUnion(topology.path(to: $1)?.nodes ?? []) }
+        let lit = topology.withPaths(to: matches)
         if matches.isEmpty, message == nil { message = "No matches" }
         return FilterResult(isActive: true, matches: matches, lit: lit, message: message)
     }

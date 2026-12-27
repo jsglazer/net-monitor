@@ -6,6 +6,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:00",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:01",
    "sw_port": 10,
    "uptime": 3600,
@@ -18,6 +19,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:01",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:02",
    "sw_port": 10,
    "uptime": 7277
@@ -28,6 +30,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:02",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:03",
    "sw_port": 10,
    "uptime": 10954,
@@ -40,6 +43,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:03",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:04",
    "sw_port": 10,
    "uptime": 14631
@@ -50,6 +54,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:04",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:05",
    "sw_port": 10,
    "uptime": 18308,
@@ -62,6 +67,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:05",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:06",
    "sw_port": 10,
    "uptime": 21985
@@ -72,6 +78,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:06",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:07",
    "sw_port": 10,
    "uptime": 25662,
@@ -84,6 +91,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:07",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:08",
    "sw_port": 10,
    "uptime": 29339
@@ -94,6 +102,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:08",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:01",
    "sw_port": 11,
    "uptime": 33016,
@@ -106,6 +115,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:09",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:02",
    "sw_port": 11,
    "uptime": 36693
@@ -116,6 +126,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:0a",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:03",
    "sw_port": 11,
    "uptime": 40370,
@@ -128,6 +139,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:0b",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:04",
    "sw_port": 11,
    "uptime": 44047
@@ -138,6 +150,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:0c",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:05",
    "sw_port": 11,
    "uptime": 47724,
@@ -150,6 +163,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:0d",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:06",
    "sw_port": 11,
    "uptime": 51401
@@ -160,6 +174,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:0e",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:07",
    "sw_port": 11,
    "uptime": 55078,
@@ -172,6 +187,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:0f",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:08",
    "sw_port": 11,
    "uptime": 58755
@@ -182,6 +198,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:10",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:01",
    "sw_port": 12,
    "uptime": 62432,
@@ -194,6 +211,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:11",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:02",
    "sw_port": 12,
    "uptime": 66109
@@ -204,6 +222,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:12",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:03",
    "sw_port": 12,
    "uptime": 69786,
@@ -216,6 +235,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:13",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:04",
    "sw_port": 12,
    "uptime": 73463
@@ -226,6 +246,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:14",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:05",
    "sw_port": 12,
    "uptime": 77140,
@@ -238,6 +259,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:15",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:06",
    "sw_port": 12,
    "uptime": 80817
@@ -248,6 +270,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:16",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:07",
    "sw_port": 12,
    "uptime": 84494,
@@ -260,6 +283,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:17",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:08",
    "sw_port": 12,
    "uptime": 88171
@@ -270,6 +294,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:18",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:01",
    "sw_port": 13,
    "uptime": 91848,
@@ -282,6 +307,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:19",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:02",
    "sw_port": 13,
    "uptime": 95525
@@ -292,6 +318,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:1a",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:03",
    "sw_port": 13,
    "uptime": 99202,
@@ -304,6 +331,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:1b",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:04",
    "sw_port": 13,
    "uptime": 102879
@@ -314,6 +342,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:1c",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:05",
    "sw_port": 13,
    "uptime": 106556,
@@ -326,6 +355,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:1d",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:06",
    "sw_port": 13,
    "uptime": 110233
@@ -336,6 +366,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:1e",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:07",
    "sw_port": 13,
    "uptime": 113910,
@@ -348,6 +379,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:1f",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:08",
    "sw_port": 13,
    "uptime": 117587
@@ -358,6 +390,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:20",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:01",
    "sw_port": 14,
    "uptime": 121264,
@@ -370,6 +403,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:21",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:02",
    "sw_port": 14,
    "uptime": 124941
@@ -380,6 +414,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:22",
+   "network": "LAN",
    "sw_mac": "02:00:00:01:00:03",
    "sw_port": 14,
    "uptime": 128618,
@@ -392,6 +427,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:23",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:04",
    "sw_port": 14,
    "uptime": 132295
@@ -402,6 +438,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:24",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:05",
    "sw_port": 14,
    "uptime": 135972
@@ -412,6 +449,7 @@
    "is_wired": true,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:25",
+   "network": "IoT",
    "sw_mac": "02:00:00:01:00:05",
    "sw_port": 14,
    "uptime": 139649
@@ -424,6 +462,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:26",
+   "network": "LAN",
    "rx_bytes-r": 96016.0,
    "tx_bytes-r": 768128.0,
    "uptime": 143326
@@ -436,6 +475,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:27",
+   "network": "IoT",
    "rx_bytes-r": 234414.0625,
    "tx_bytes-r": 1875312.5,
    "uptime": 147003
@@ -448,6 +488,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:28",
+   "network": "LAN",
    "rx_bytes-r": 486081.0,
    "tx_bytes-r": 3888648.0,
    "uptime": 100
@@ -460,6 +501,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:29",
+   "network": "LAN",
    "rx_bytes-r": 900525.0625,
    "tx_bytes-r": 7204200.5,
    "uptime": 154357
@@ -472,6 +514,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:2a",
+   "network": "Guest",
    "rx_bytes-r": 375.0625,
    "tx_bytes-r": 3000.5,
    "uptime": 158034
@@ -484,6 +527,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:2b",
+   "network": "IoT",
    "rx_bytes-r": 6001.0,
    "tx_bytes-r": 48008.0,
    "uptime": 161711
@@ -496,6 +540,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:2c",
+   "network": "IoT",
    "rx_bytes-r": 30380.0625,
    "tx_bytes-r": 243040.5,
    "uptime": 165388
@@ -508,6 +553,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:2d",
+   "network": "IoT",
    "rx_bytes-r": 96016.0,
    "tx_bytes-r": 768128.0,
    "uptime": 169065
@@ -520,6 +566,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:2e",
+   "network": "LAN",
    "rx_bytes-r": 234414.0625,
    "tx_bytes-r": 1875312.5,
    "uptime": 172742
@@ -532,6 +579,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:2f",
+   "network": "IoT",
    "rx_bytes-r": 486081.0,
    "tx_bytes-r": 3888648.0,
    "uptime": 176419
@@ -544,6 +592,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:30",
+   "network": "LAN",
    "rx_bytes-r": 900525.0625,
    "tx_bytes-r": 7204200.5,
    "uptime": 180096
@@ -556,6 +605,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:31",
+   "network": "LAN",
    "rx_bytes-r": 375.0625,
    "tx_bytes-r": 3000.5,
    "uptime": 183773
@@ -568,6 +618,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:32",
+   "network": "Guest",
    "rx_bytes-r": 6001.0,
    "tx_bytes-r": 48008.0,
    "uptime": 187450
@@ -580,6 +631,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:33",
+   "network": "IoT",
    "rx_bytes-r": 30380.0625,
    "tx_bytes-r": 243040.5,
    "uptime": 191127
@@ -592,6 +644,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:34",
+   "network": "IoT",
    "rx_bytes-r": 96016.0,
    "tx_bytes-r": 768128.0,
    "uptime": 194804
@@ -604,6 +657,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:35",
+   "network": "IoT",
    "rx_bytes-r": 234414.0625,
    "tx_bytes-r": 1875312.5,
    "uptime": 198481
@@ -616,6 +670,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:36",
+   "network": "LAN",
    "rx_bytes-r": 486081.0,
    "tx_bytes-r": 3888648.0,
    "uptime": 202158
@@ -628,6 +683,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:37",
+   "network": "IoT",
    "rx_bytes-r": 900525.0625,
    "tx_bytes-r": 7204200.5,
    "uptime": 205835
@@ -640,6 +696,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:38",
+   "network": "LAN",
    "rx_bytes-r": 375.0625,
    "tx_bytes-r": 3000.5,
    "uptime": 209512
@@ -652,6 +709,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:39",
+   "network": "LAN",
    "rx_bytes-r": 6001.0,
    "tx_bytes-r": 48008.0,
    "uptime": 280
@@ -664,6 +722,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:3a",
+   "network": "Guest",
    "rx_bytes-r": 30380.0625,
    "tx_bytes-r": 243040.5,
    "uptime": 216866
@@ -676,6 +735,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:3b",
+   "network": "IoT",
    "rx_bytes-r": 96016.0,
    "tx_bytes-r": 768128.0,
    "uptime": 220543
@@ -688,6 +748,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:3c",
+   "network": "IoT",
    "rx_bytes-r": 234414.0625,
    "tx_bytes-r": 1875312.5,
    "uptime": 224220
@@ -700,6 +761,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:3d",
+   "network": "IoT",
    "rx_bytes-r": 486081.0,
    "tx_bytes-r": 3888648.0,
    "uptime": 227897
@@ -712,6 +774,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:3e",
+   "network": "LAN",
    "rx_bytes-r": 900525.0625,
    "tx_bytes-r": 7204200.5,
    "uptime": 231574
@@ -724,6 +787,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:3f",
+   "network": "IoT",
    "rx_bytes-r": 375.0625,
    "tx_bytes-r": 3000.5,
    "uptime": 235251
@@ -736,6 +800,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:40",
+   "network": "LAN",
    "rx_bytes-r": 6001.0,
    "tx_bytes-r": 48008.0,
    "uptime": 238928
@@ -748,6 +813,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:41",
+   "network": "LAN",
    "rx_bytes-r": 30380.0625,
    "tx_bytes-r": 243040.5,
    "uptime": 242605
@@ -760,6 +826,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:42",
+   "network": "Guest",
    "rx_bytes-r": 96016.0,
    "tx_bytes-r": 768128.0,
    "uptime": 246282
@@ -772,6 +839,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:43",
+   "network": "IoT",
    "rx_bytes-r": 234414.0625,
    "tx_bytes-r": 1875312.5,
    "uptime": 249959
@@ -784,6 +852,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:44",
+   "network": "IoT",
    "rx_bytes-r": 486081.0,
    "tx_bytes-r": 3888648.0,
    "uptime": 253636
@@ -796,6 +865,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:45",
+   "network": "IoT",
    "rx_bytes-r": 900525.0625,
    "tx_bytes-r": 7204200.5,
    "uptime": 257313
@@ -808,6 +878,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:46",
+   "network": "LAN",
    "rx_bytes-r": 375.0625,
    "tx_bytes-r": 3000.5,
    "uptime": 260990
@@ -820,6 +891,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:47",
+   "network": "IoT",
    "rx_bytes-r": 6001.0,
    "tx_bytes-r": 48008.0,
    "uptime": 264667
@@ -832,6 +904,7 @@
    "is_wired": false,
    "last_seen": 1766664000,
    "mac": "02:00:00:02:00:48",
+   "network": "LAN",
    "rx_bytes-r": 30380.0625,
    "tx_bytes-r": 243040.5,
    "uptime": 268344

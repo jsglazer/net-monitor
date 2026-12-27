@@ -35,6 +35,7 @@ HUBS = [
     ("AP-Porch", "uap", 5, 6, False),
 ]
 WIRED = ["desktop", "nas", "printer", "tv", "pihole", "camera", "console", "hub", "server", "bridge"]
+IOT = {"tv", "camera", "console", "hub", "speaker", "bulb", "sensor", "thermostat"}
 WIFI = ["laptop", "phone", "tablet", "speaker", "bulb", "sensor", "watch", "thermostat"]
 
 
@@ -55,7 +56,8 @@ def main():
         devices.append({"id": uid(1, n), "macAddress": m, "ipAddress": hub_ip(n), "name": name, "model": model,
                         "state": "ONLINE" if online else "OFFLINE", "features": features})
         rate = 40_000 * (1 + n % 5) ** 3
-        row = {"mac": m, "ip": hub_ip(n), "name": name, "type": kind, "model": model, "state": int(online), "port_table": []}
+        row = {"mac": m, "ip": hub_ip(n), "name": name, "type": kind, "model": model, "state": int(online), "port_table": [],
+               "connection_network_name": "LAN"}
         if parent is not None:
             row["uplink"] = {"type": "wire", "uplink_mac": mac(1, parent), "uplink_remote_port": port, "port_idx": 1}
         elif online:
@@ -83,7 +85,8 @@ def main():
         clients.append({"id": uid(2, n), "macAddress": m, "ipAddress": client_ip(n), "name": name, "connectedAt": stamp,
                         "type": "WIRED" if wired else "WIRELESS", "uplinkDeviceId": uid(1, parent), "access": {"type": "DEFAULT"}})
         rate = 3_000.5 * (1 + n % 7) ** 4
-        row = {"mac": m, "ip": client_ip(n), "hostname": name + ".local", "is_wired": wired, "uptime": connected, "last_seen": EPOCH}
+        row = {"mac": m, "ip": client_ip(n), "hostname": name + ".local", "is_wired": wired, "uptime": connected, "last_seen": EPOCH,
+               "network": "IoT" if base in IOT else "Guest" if base == "tablet" else "LAN"}
         if wired:
             # clients 36 and 37 share one port, as behind an unmanaged switch
             port = ports[parent] if n != 37 else ports[switches[36 % len(switches)]] - 1
@@ -103,12 +106,15 @@ def main():
         if n % 6 != 5:
             answers[client_ip(n)] = m
 
-    users = [{"mac": c["mac"], "hostname": c["hostname"], "is_wired": c["is_wired"], "last_seen": EPOCH, "last_ip": c["ip"]} for c in stations]
+    users = [{"mac": c["mac"], "hostname": c["hostname"], "is_wired": c["is_wired"], "last_seen": EPOCH, "last_ip": c["ip"],
+              "last_connection_network_name": c["network"]} for c in stations]
     for n, (name, days, parent, wired) in enumerate([
         ("old-laptop", 3, 9, False), ("guest-phone", 12, 10, False), ("spare-tv", 25, 2, True),
         ("lost-tag", 8, None, False), ("ancient-pc", 400, 1, True),
     ]):
         row = {"mac": mac(3, n), "hostname": name, "is_wired": wired, "last_seen": EPOCH - days * 86_400, "last_ip": f"203.0.113.{n + 5}"}
+        if name != "lost-tag":
+            row["last_connection_network_name"] = "Guest" if name == "guest-phone" else "IoT" if name == "spare-tv" else "LAN"
         if parent is not None:
             row["last_uplink_mac"] = mac(1, parent)
             if wired:

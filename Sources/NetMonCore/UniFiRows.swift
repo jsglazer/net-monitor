@@ -138,7 +138,7 @@ private enum Field: String, CodingKey {
     /// official
     case id, name, model, state, features, macAddress, ipAddress, connectedAt, uplinkDeviceId
     // legacy
-    case mac, ip, hostname, type, uptime, uplink
+    case mac, hostname, type, uptime, uplink
     case lastUplink = "last_uplink"
     case portTable = "port_table"
     case uplinkMAC = "uplink_mac"

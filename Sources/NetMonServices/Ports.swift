@@ -1,5 +1,4 @@
 import Foundation
-import NetMonCore
 
 // The outside world, behind protocols. Everything is passed in; there are no shared instances.
 

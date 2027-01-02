@@ -45,13 +45,6 @@ public enum Filter: Equatable, Sendable {
         }
     }
 
-    public var isActive: Bool {
-        switch self {
-        case .none, .invalid: false
-        default: true
-        }
-    }
-
     /// Nil when the text after "uptime" is not a comparison at all, so it is searched as plain text.
     private static func comparison(_ text: String) -> Filter? {
         let trimmed = text.trimmingCharacters(in: .whitespaces)

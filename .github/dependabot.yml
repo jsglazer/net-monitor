@@ -10,6 +10,9 @@ updates:
     directory: '/'
     schedule:
       interval: weekly
+    # Give a compromised release time to be noticed before it is proposed here.
+    cooldown:
+      default-days: 7
     # One PR for all actions: github/codeql-action's init/analyze/upload-sarif must move together,
     # and separate PRs leave them on mismatched versions so every one fails.
     groups:

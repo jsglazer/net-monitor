@@ -1,5 +1,4 @@
 import Foundation
-import NetMonCore
 
 /// The gateway's address as the user typed it: a host name or IPv4 address, with an optional port.
 public struct GatewayAddress: Equatable, Sendable {

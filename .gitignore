@@ -11,5 +11,6 @@ netmon UI.devdraw
 .swiftpm/
 build/
 DerivedData/
+build_log.txt
 xcuserdata/
 *.xcuserstate
